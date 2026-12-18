@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0b101a;
+  --color-obsidian-deep: #080b12;
+  --color-crimson: #ed3d43;
+  --color-cobalt: #315dff;
+  --color-playstation: #1937a8;
+  --color-paper: #f4f2ec;
+  --color-cream: #f2f0e6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0b101a;
+    color: #f2f0e6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.hero-emerald-stage {
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 52%, rgba(20, 62, 46, 0.92) 0%, rgba(10, 29, 22, 0.94) 48%, #070d0c 100%);
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
