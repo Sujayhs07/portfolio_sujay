@@ -23,18 +23,18 @@ export function AboutSection({ theme }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="comic-noir-bg flex flex-1 items-center px-4 py-10 sm:px-8 lg:px-14"
+      className="comic-noir-bg flex flex-1 items-center px-4 py-7 sm:px-8 sm:py-10 lg:px-14"
     >
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-8">
         {/* Left: Origin Header + Hero Portrait Mini-Panel */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ type: 'spring', stiffness: 250, damping: 24 }}
-          className="space-y-5 lg:col-span-5"
+          className="space-y-4 sm:space-y-5 lg:col-span-5"
         >
           <span
-            className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.12em] ${
+            className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.12em] sm:text-xs ${
               isLight
                 ? 'bg-white text-[#ed3d43] shadow-[-3px_3px_0_#06b6d4,3px_3px_0_#ed3d43]'
                 : 'bg-[#ed3d43] text-white shadow-[3px_3px_0_#facc15]'
@@ -43,7 +43,7 @@ export function AboutSection({ theme }: AboutSectionProps) {
             {portfolioData.aboutSection.kicker}
           </span>
 
-          <h1 className="font-display text-5xl uppercase italic leading-[0.94] tracking-tight sm:text-6xl">
+          <h1 className="font-display text-4xl uppercase italic leading-[0.94] tracking-tight sm:text-5xl lg:text-6xl">
             <span className={`block comic-title-shadow ${isLight ? 'text-[#090d16]' : 'text-white'}`}>
               <SplitText text={portfolioData.aboutSection.titleLines[0]} stagger={0.025} />
             </span>
@@ -154,12 +154,12 @@ export function AboutSection({ theme }: AboutSectionProps) {
                       ? 'bg-white text-[#090d16]'
                       : idx === 1
                         ? 'bg-[#090d16] text-white'
-                        : 'bg-[#ed3d43] text-white'
+                        : 'bg-[#b91c22] text-white'
                     : idx === 0
                       ? 'bg-[#facc15] text-[#090d16]'
                       : idx === 1
                         ? 'bg-[#2563eb] text-white'
-                        : 'bg-[#ed3d43] text-white'
+                        : 'bg-[#b91c22] text-white'
                 }`}
               >
                 <p className="font-mono text-[10px] font-black tracking-[0.14em] opacity-85">

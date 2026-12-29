@@ -108,14 +108,14 @@ function InterestVisualStage({
 
       {visual === 'hackathon' && (
         <motion.div
-          className="relative z-10 flex items-center gap-3"
-          animate={animateMotion ? { scale: [1, 1.12, 1], rotate: [-2, 2, -2] } : { scale: 1, rotate: 0 }}
+          className="relative z-10 flex items-center gap-3 pr-14"
+          animate={animateMotion ? { scale: [1, 1.08, 1], rotate: [-1.5, 1.5, -1.5] } : { scale: 1, rotate: 0 }}
           transition={animateMotion ? { duration: 0.7, repeat: Infinity } : { duration: 0.25 }}
         >
-          <div className="flex size-16 items-center justify-center border-3 border-black bg-[#facc15] text-[#090d16] shadow-[4px_4px_0_#ed3d43]">
-            <Lightning size={34} weight="fill" />
+          <div className="flex size-14 shrink-0 items-center justify-center border-3 border-black bg-[#facc15] text-[#090d16] shadow-[4px_4px_0_#ed3d43]">
+            <Lightning size={28} weight="fill" />
           </div>
-          <span className="font-display text-3xl uppercase italic tracking-wider text-white">
+          <span className="font-display text-2xl uppercase italic tracking-wider text-white sm:text-3xl">
             {active ? 'SHIPPED!' : '24:00:00'}
           </span>
         </motion.div>
@@ -280,7 +280,7 @@ export function ShelfSection({ theme }: ShelfSectionProps) {
   return (
     <section
       id="interests"
-      className="comic-noir-bg flex flex-1 items-center px-4 py-10 sm:px-8 lg:px-14"
+      className="comic-noir-bg flex flex-1 items-center px-4 py-7 sm:px-8 sm:py-10 lg:px-14"
     >
       <div className="mx-auto w-full max-w-[1400px]">
         {/* Header + Add Interest Record Button */}
@@ -288,13 +288,13 @@ export function ShelfSection({ theme }: ShelfSectionProps) {
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 250, damping: 24 }}
-          className={`flex flex-col justify-between gap-6 border-b-4 pb-6 lg:flex-row lg:items-end ${
+          className={`flex flex-col justify-between gap-5 border-b-4 pb-5 sm:gap-6 sm:pb-6 lg:flex-row lg:items-end ${
             isLight ? 'border-black' : 'border-white/15'
           }`}
         >
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-3xl space-y-2.5 sm:space-y-3">
             <span
-              className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.14em] ${
+              className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em] sm:text-xs ${
                 isLight
                   ? 'bg-white text-[#ed3d43] shadow-[-3px_3px_0_#06b6d4,3px_3px_0_#ed3d43]'
                   : 'bg-[#facc15] text-[#090d16] shadow-[3px_3px_0_#ed3d43]'
@@ -302,7 +302,7 @@ export function ShelfSection({ theme }: ShelfSectionProps) {
             >
               {portfolioData.interestsSection.eyebrow}
             </span>
-            <h1 className="font-display text-5xl uppercase italic leading-[0.94] tracking-tight sm:text-6xl">
+            <h1 className="font-display text-4xl uppercase italic leading-[0.94] tracking-tight sm:text-5xl lg:text-6xl">
               <span className={`block comic-title-shadow ${isLight ? 'text-[#0b0e17]' : 'text-white'}`}>
                 <SplitText text={portfolioData.interestsSection.titleLines[0]} stagger={0.025} />
               </span>
@@ -365,6 +365,7 @@ export function ShelfSection({ theme }: ShelfSectionProps) {
               <input
                 id="int-title"
                 type="text"
+                required
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="e.g. Open Source Tools"
@@ -405,11 +406,12 @@ export function ShelfSection({ theme }: ShelfSectionProps) {
             </div>
             <div className="sm:col-span-9">
               <label htmlFor="int-desc" className="block font-mono text-xs font-black">
-                WHY IT INSPIRES YOU *
+                SHORT NOTE / DETAILS *
               </label>
               <input
                 id="int-desc"
                 type="text"
+                required
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="Short note about this interest..."
@@ -454,84 +456,86 @@ export function ShelfSection({ theme }: ShelfSectionProps) {
                     spotlightColor={style.spotlight}
                     className={`${style.shadow} ${style.bg} relative flex h-full flex-col justify-between p-5`}
                   >
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className={`border-2 border-black px-2.5 py-0.5 font-mono text-[10px] font-black uppercase ${
-                            isLight ? 'bg-white text-[#090d16]' : 'bg-[#facc15] text-[#090d16]'
-                          }`}
-                        >
-                          {item.code}
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] font-bold uppercase text-[#38bdf8]">
-                            {item.kicker}
-                          </span>
-                          {isCustom && (
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveCustom(item.id)}
-                              aria-label="Remove custom interest"
-                              className="border border-white/30 bg-black/40 p-1 text-red-300 hover:bg-red-600 hover:text-white"
-                            >
-                              <Trash size={12} weight="bold" />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-
-                      <h2 className="font-display text-3xl uppercase italic leading-[0.95] tracking-tight text-white">
-                        <span className="block">{item.titleLines[0]}</span>
-                        <span className="block text-[#facc15]">{item.titleLines[1]}</span>
-                      </h2>
-
-                      <InterestVisualStage
-                        visual={item.visual}
-                        active={isActive}
-                        burstLabel={isActive ? item.burstActive : item.burstIdle}
-                        reducedMotion={reducedMotion}
-                      />
-
-                      <p className="text-sm leading-relaxed text-slate-200">{item.description}</p>
-                    </div>
-
-                    <div className="mt-5 space-y-3 border-t-2 border-white/15 pt-4">
-                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {item.stats.map((stat) => (
-                          <div key={stat.label} className="border border-white/20 bg-black/30 px-2.5 py-1.5">
-                            <p className="font-mono text-[9px] font-bold text-[#facc15]">
-                              {stat.label}
-                            </p>
-                            <p className="mt-0.5 text-xs font-semibold text-white">{stat.value}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.tags.map((tag) => (
+                    <div className="flex h-full flex-col justify-between">
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span
-                            key={tag}
-                            className="border border-white/25 bg-black/40 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200"
+                            className={`border-2 border-black px-2.5 py-0.5 font-mono text-[10px] font-black uppercase ${
+                              isLight ? 'bg-white text-[#090d16]' : 'bg-[#facc15] text-[#090d16]'
+                            }`}
                           >
-                            {tag}
+                            {item.code}
                           </span>
-                        ))}
+                          <div className="flex items-center gap-2">
+                            <span className="border border-white/25 bg-black/45 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
+                              {item.kicker}
+                            </span>
+                            {isCustom && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveCustom(item.id)}
+                                aria-label="Remove custom interest"
+                                className="border border-white/30 bg-black/40 p-1 text-red-300 hover:bg-red-600 hover:text-white"
+                              >
+                                <Trash size={12} weight="bold" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        <h2 className="font-display text-3xl uppercase italic leading-[0.95] tracking-tight text-white">
+                          <span className="block">{item.titleLines[0]}</span>
+                          <span className="block text-[#facc15]">{item.titleLines[1]}</span>
+                        </h2>
+
+                        <InterestVisualStage
+                          visual={item.visual}
+                          active={isActive}
+                          burstLabel={isActive ? item.burstActive : item.burstIdle}
+                          reducedMotion={reducedMotion}
+                        />
+
+                        <p className="text-sm leading-relaxed text-slate-200">{item.description}</p>
                       </div>
 
-                      <Magnet strength={0.18} className="w-full">
-                        <button
-                          type="button"
-                          onClick={() => toggleInterest(item.id)}
-                          className={`inline-flex w-full items-center justify-center gap-2 border-2 border-black px-4 py-2.5 font-mono text-xs font-black uppercase tracking-[0.1em] shadow-[3px_3px_0_#000] transition-transform hover:-translate-y-0.5 ${
-                            isLight
-                              ? 'bg-white text-[#090d16]'
-                              : 'bg-[#facc15] text-[#090d16]'
-                          }`}
-                        >
-                          {getVisualIcon(item.visual)}
-                          <span>{isActive ? item.actionActiveLabel : item.actionIdleLabel}</span>
-                        </button>
-                      </Magnet>
+                      <div className="mt-5 space-y-3 border-t-2 border-white/15 pt-4">
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                          {item.stats.map((stat) => (
+                            <div key={stat.label} className="border border-white/20 bg-black/30 px-2.5 py-1.5">
+                              <p className="font-mono text-[9px] font-bold text-[#facc15]">
+                                {stat.label}
+                              </p>
+                              <p className="mt-0.5 text-xs font-semibold text-white">{stat.value}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="border border-white/25 bg-black/40 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <Magnet strength={0.18} className="w-full">
+                          <button
+                            type="button"
+                            onClick={() => toggleInterest(item.id)}
+                            className={`inline-flex w-full items-center justify-center gap-2 border-2 border-black px-4 py-2.5 font-mono text-xs font-black uppercase tracking-[0.1em] shadow-[3px_3px_0_#000] transition-transform hover:-translate-y-0.5 ${
+                              isLight
+                                ? 'bg-white text-[#090d16]'
+                                : 'bg-[#facc15] text-[#090d16]'
+                            }`}
+                          >
+                            {getVisualIcon(item.visual)}
+                            <span>{isActive ? item.actionActiveLabel : item.actionIdleLabel}</span>
+                          </button>
+                        </Magnet>
+                      </div>
                     </div>
                   </SpotlightCard>
                 </TiltedCard>

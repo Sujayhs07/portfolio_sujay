@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, PaperPlaneTilt } from '@phosphor-icons/react';
+import { ArrowUpRight, Check, Copy, EnvelopeSimple, PaperPlaneTilt } from '@phosphor-icons/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { portfolioData } from '../data/portfolioData';
@@ -11,6 +11,20 @@ interface ContactSectionProps {
   theme: ThemeMode;
 }
 
+interface ContactApiResponse {
+  ok: boolean;
+  id?: string;
+  deliveredVia?: string[];
+  error?: string;
+}
+
+const STRICT_EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+
+function isValidEmailOnly(value: string): boolean {
+  return STRICT_EMAIL_REGEX.test(value) && !value.includes('..');
+}
+
 export function ContactSection({ theme }: ContactSectionProps) {
   const reducedMotion = Boolean(useReducedMotion());
   const isLight = theme === 'light';
@@ -18,9 +32,15 @@ export function ContactSection({ theme }: ContactSectionProps) {
   const [formOpen, setFormOpen] = useState(false);
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
+  const [emailTouched, setEmailTouched] = useState(false);
+  const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [receipt, setReceipt] = useState<{ id: string; deliveredVia: string[] } | null>(null);
+
+  const emailInvalid = emailTouched && senderEmail.length > 0 && !isValidEmailOnly(senderEmail);
 
   const handleCopyEmail = async () => {
     try {
@@ -32,37 +52,72 @@ export function ContactSection({ theme }: ContactSectionProps) {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!senderName.trim() || !senderEmail.trim() || !message.trim()) {
+    const cleanName = senderName.trim();
+    const cleanEmail = senderEmail.trim();
+    const cleanMsg = message.trim();
+
+    if (!cleanName || !cleanEmail || !cleanMsg) {
       setErrorMsg('Please enter your name, email, and project message.');
       return;
     }
-    if (!senderEmail.includes('@')) {
-      setErrorMsg('Please enter a valid email address.');
+    if (!isValidEmailOnly(cleanEmail)) {
+      setEmailTouched(true);
+      setErrorMsg('Please enter a valid email address only (e.g. name@example.com).');
       return;
     }
+
     setErrorMsg('');
     setStatus('sending');
-    setTimeout(() => {
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          subject: subject.trim() || 'Portfolio Inquiry',
+          message: cleanMsg,
+          _gotcha: honeypot,
+        }),
+      });
+
+      const data = (await response.json()) as ContactApiResponse;
+      if (!response.ok || !data.ok) {
+        setStatus('idle');
+        setErrorMsg(data.error || 'Could not send message. Please email directly below.');
+        return;
+      }
+
+      setReceipt({
+        id: data.id || 'saved',
+        deliveredVia: data.deliveredVia || ['backend'],
+      });
       setStatus('sent');
-    }, 450);
+    } catch {
+      setStatus('idle');
+      setErrorMsg(
+        `Backend unreachable. You can email ${portfolioData.contactSection.email} directly.`,
+      );
+    }
   };
 
   return (
     <section
       id="contact"
-      className="comic-noir-bg flex flex-1 items-center px-4 py-12 sm:px-8 lg:px-14"
+      className="comic-noir-bg flex flex-1 items-center px-4 py-8 sm:px-8 sm:py-12 lg:px-14"
     >
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ type: 'spring', stiffness: 250, damping: 24 }}
-          className="space-y-5 lg:col-span-7"
+          className="space-y-4 sm:space-y-5 lg:col-span-7"
         >
           <span
-            className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.14em] ${
+            className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em] sm:text-xs ${
               isLight
                 ? 'bg-white text-[#ed3d43] shadow-[-3px_3px_0_#06b6d4,3px_3px_0_#ed3d43]'
                 : 'bg-[#facc15] text-[#090d16] shadow-[3px_3px_0_#ed3d43]'
@@ -72,7 +127,7 @@ export function ContactSection({ theme }: ContactSectionProps) {
           </span>
 
           <h1
-            className={`font-display text-5xl uppercase italic leading-[0.94] tracking-tight comic-title-shadow sm:text-6xl lg:text-[70px] ${
+            className={`font-display text-4xl uppercase italic leading-[0.94] tracking-tight comic-title-shadow sm:text-6xl lg:text-[70px] ${
               isLight ? 'text-[#0b0e17]' : 'text-white'
             }`}
           >
@@ -121,8 +176,8 @@ export function ContactSection({ theme }: ContactSectionProps) {
           }`}
         >
           <ComicBurstBadge
-            label={copied ? 'COPIED!' : 'PING!'}
-            bgColor={copied ? '#10b981' : '#facc15'}
+            label={copied ? 'COPIED!' : status === 'sent' ? 'SAVED!' : 'PING!'}
+            bgColor={copied || status === 'sent' ? '#10b981' : '#facc15'}
             className="absolute -right-3 -top-5 h-12 w-20 rotate-6"
           />
 
@@ -154,9 +209,7 @@ export function ContactSection({ theme }: ContactSectionProps) {
               onClick={handleCopyEmail}
               aria-label="Copy email address"
               className={`inline-flex shrink-0 items-center gap-1.5 border-2 border-black px-3 py-1.5 font-mono text-[11px] font-black transition-transform hover:-translate-y-0.5 ${
-                isLight
-                  ? 'bg-[#090d16] text-white'
-                  : 'bg-[#facc15] text-[#090d16]'
+                isLight ? 'bg-[#090d16] text-white' : 'bg-[#facc15] text-[#090d16]'
               }`}
             >
               {copied ? <Check size={14} weight="bold" /> : <Copy size={14} weight="bold" />}
@@ -178,18 +231,27 @@ export function ContactSection({ theme }: ContactSectionProps) {
           ) : status === 'sent' ? (
             <div className="mt-5 space-y-3 border-2 border-[#10b981] bg-[#06281e] p-4 text-white">
               <p className="font-display text-xl uppercase italic text-[#34d399]">
-                TRANSMISSION SENT!
+                TRANSMISSION RECORDED!
               </p>
               <p className="text-xs font-semibold text-emerald-100">
-                Thanks, {senderName}! You can also reach out directly at{' '}
-                <span className="underline">{portfolioData.contactSection.email}</span>.
+                Thanks, {senderName}! Your message was stored by the backend
+                {receipt?.deliveredVia.length
+                  ? ` (${receipt.deliveredVia.join(', ')})`
+                  : ''}
+                .
               </p>
+              {receipt?.id && (
+                <p className="font-mono text-[10px] text-emerald-300">REF ID: {receipt.id}</p>
+              )}
               <button
                 type="button"
                 onClick={() => {
                   setStatus('idle');
+                  setReceipt(null);
                   setSenderName('');
                   setSenderEmail('');
+                  setEmailTouched(false);
+                  setSubject('');
                   setMessage('');
                 }}
                 className="border-2 border-black bg-[#facc15] px-3 py-2 font-mono text-xs font-black text-[#090d16]"
@@ -198,7 +260,19 @@ export function ContactSection({ theme }: ContactSectionProps) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3.5">
+            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-3">
+              {/* Honeypot anti-spam field */}
+              <input
+                type="text"
+                name="_gotcha"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="signal-name"
@@ -206,11 +280,12 @@ export function ContactSection({ theme }: ContactSectionProps) {
                     isLight ? 'text-[#0b0e17]' : 'text-[#38bdf8]'
                   }`}
                 >
-                  NAME
+                  NAME *
                 </label>
                 <input
                   id="signal-name"
                   type="text"
+                  required
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="Your name"
@@ -221,6 +296,7 @@ export function ContactSection({ theme }: ContactSectionProps) {
                   }`}
                 />
               </div>
+
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="signal-email"
@@ -228,14 +304,55 @@ export function ContactSection({ theme }: ContactSectionProps) {
                     isLight ? 'text-[#0b0e17]' : 'text-[#38bdf8]'
                   }`}
                 >
-                  EMAIL
+                  EMAIL *
                 </label>
                 <input
                   id="signal-email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  required
+                  aria-invalid={emailInvalid}
                   value={senderEmail}
-                  onChange={(e) => setSenderEmail(e.target.value)}
+                  onChange={(e) => {
+                    const emailOnly = e.target.value.replace(
+                      /[^a-zA-Z0-9.!#$%&'*+/=?^_`{|}~@-]/g,
+                      '',
+                    );
+                    setSenderEmail(emailOnly);
+                  }}
+                  onBlur={() => setEmailTouched(true)}
                   placeholder="you@domain.com"
+                  className={`border-2 px-3 py-2 text-sm font-medium outline-none ${
+                    emailInvalid
+                      ? 'border-[#ed3d43] bg-[#3b0d14]/20'
+                      : isLight
+                        ? 'border-black bg-slate-50 text-[#090d16] focus:bg-white'
+                        : 'border-white/20 bg-[#090d16] text-white focus:border-[#38bdf8]'
+                  }`}
+                />
+                {emailInvalid && (
+                  <p className="font-mono text-[11px] font-bold text-[#ed3d43]">
+                    Enter a valid email address only (e.g. name@example.com).
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="signal-subject"
+                  className={`font-mono text-xs font-black ${
+                    isLight ? 'text-[#0b0e17]' : 'text-[#38bdf8]'
+                  }`}
+                >
+                  SUBJECT
+                </label>
+                <input
+                  id="signal-subject"
+                  type="text"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  placeholder="Internship, project, or collaboration"
                   className={`border-2 px-3 py-2 text-sm font-medium outline-none ${
                     isLight
                       ? 'border-black bg-slate-50 text-[#090d16] focus:bg-white'
@@ -243,6 +360,7 @@ export function ContactSection({ theme }: ContactSectionProps) {
                   }`}
                 />
               </div>
+
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="signal-message"
@@ -250,11 +368,12 @@ export function ContactSection({ theme }: ContactSectionProps) {
                     isLight ? 'text-[#0b0e17]' : 'text-[#38bdf8]'
                   }`}
                 >
-                  MESSAGE
+                  MESSAGE *
                 </label>
                 <textarea
                   id="signal-message"
                   rows={3}
+                  required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about the project or role..."
@@ -267,9 +386,16 @@ export function ContactSection({ theme }: ContactSectionProps) {
               </div>
 
               {errorMsg && (
-                <p className="border-2 border-[#ed3d43] bg-[#3b0d14] px-3 py-1.5 font-mono text-xs font-bold text-red-200">
-                  {errorMsg}
-                </p>
+                <div className="space-y-2 border-2 border-[#ed3d43] bg-[#3b0d14] px-3 py-2 font-mono text-xs font-bold text-red-200">
+                  <p>{errorMsg}</p>
+                  <a
+                    href={`mailto:${portfolioData.contactSection.email}?subject=${encodeURIComponent(subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(message)}`}
+                    className="inline-flex items-center gap-1.5 text-[#facc15] underline"
+                  >
+                    <EnvelopeSimple size={14} weight="bold" />
+                    <span>Open Email Client Instead</span>
+                  </a>
+                </div>
               )}
 
               <div className="flex items-center gap-3 pt-1">
@@ -286,7 +412,7 @@ export function ContactSection({ theme }: ContactSectionProps) {
                   onClick={() => setFormOpen(false)}
                   className={`border-2 px-3 py-3 font-mono text-xs font-bold ${
                     isLight
-                      ? 'border-black bg-white text-[#0b0e17]'
+                      ? 'border-black bg-white text-[#090d16]'
                       : 'border-white/25 bg-[#090d16] text-white'
                   }`}
                 >

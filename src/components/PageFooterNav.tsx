@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import { portfolioData } from '../data/portfolioData';
 import type { ThemeMode } from '../hooks/useTheme';
 import type { PageId } from './ComicSmashTransition';
@@ -61,13 +61,41 @@ export function PageFooterNav({ theme, prevPage, nextPage, onNavigate }: PageFoo
           isLight ? 'bg-[#090d16] text-white' : 'bg-[#060911] text-white'
         }`}
       >
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 font-mono text-[11px]">
           <p className={`font-bold ${isLight ? 'text-[#38bdf8]' : 'text-[#facc15]'}`}>
             {portfolioData.brand.footerTagline}
           </p>
+
+          <nav aria-label="Footer channels" className="flex flex-wrap items-center gap-4 font-bold text-slate-200">
+            <a
+              href="https://github.com/Sujayhs07"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white"
+            >
+              <GithubLogo size={14} weight="bold" />
+              <span>GITHUB</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sujay-h-s/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white"
+            >
+              <LinkedinLogo size={14} weight="bold" />
+              <span>LINKEDIN</span>
+            </a>
+            <a
+              href={`mailto:${portfolioData.contactSection.email}`}
+              className="hidden items-center gap-1.5 hover:text-white sm:inline-flex"
+            >
+              <EnvelopeSimple size={14} weight="bold" />
+              <span>{portfolioData.contactSection.email}</span>
+            </a>
+          </nav>
+
           <p className="text-slate-400">
-            {isLight ? 'WHITE SPIDER EDITION' : 'SPIDER-VERSE NOIR'} · REACT BITS ·{' '}
-            {portfolioData.brand.year}
+            AI · WEB3 · 3D · FULL-STACK · {portfolioData.brand.year}
           </p>
         </div>
       </footer>

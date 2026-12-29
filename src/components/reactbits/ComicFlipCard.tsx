@@ -12,24 +12,16 @@ interface ComicFlipCardProps {
   front: ReactNode;
   back: ReactNode;
   flipped: boolean;
-  onToggleFlip: () => void;
-  ariaLabel: string;
 }
 
 /**
  * Clean 3D Marvel-style collector card combining React Bits TiltedCard + GlareHover:
  * - Subtle idle levitation
  * - Smooth spring-damped 3D tilt toward the cursor
- * - Glossy diagonal specular glare sweep (no muddy rainbow overlay)
- * - Snappy 180deg 3D spring flip with slight lift on click
+ * - Glossy diagonal specular glare sweep
+ * - Snappy 180deg 3D spring flip without nested interactive elements
  */
-export function ComicFlipCard({
-  front,
-  back,
-  flipped,
-  onToggleFlip,
-  ariaLabel,
-}: ComicFlipCardProps) {
+export function ComicFlipCard({ front, back, flipped }: ComicFlipCardProps) {
   const reducedMotion = Boolean(useReducedMotion());
   const [hovered, setHovered] = useState(false);
 
@@ -72,11 +64,7 @@ export function ComicFlipCard({
       onPointerMove={handlePointerMove}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={handlePointerLeave}
-      animate={
-        reducedMotion || hovered || flipped
-          ? { y: 0 }
-          : { y: [0, -6, 0] }
-      }
+      animate={reducedMotion || hovered || flipped ? { y: 0 } : { y: [0, -6, 0] }}
       transition={
         reducedMotion || hovered || flipped
           ? { duration: 0.25 }
@@ -93,31 +81,15 @@ export function ComicFlipCard({
             : { rotateX: tiltX, rotateY: tiltY, transformStyle: 'preserve-3d' }
         }
         whileHover={reducedMotion ? undefined : { scale: 1.02 }}
-        whileTap={reducedMotion ? undefined : { scale: 0.985 }}
         transition={{ type: 'spring', stiffness: 280, damping: 24 }}
         className="w-full will-change-transform"
       >
         {/* 180deg Spring Flip Container */}
         <motion.div
-          onClick={onToggleFlip}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onToggleFlip();
-            }
-          }}
-          aria-pressed={flipped}
-          aria-label={ariaLabel}
-          animate={
-            reducedMotion
-              ? undefined
-              : { rotateY: flipped ? 180 : 0 }
-          }
+          animate={reducedMotion ? undefined : { rotateY: flipped ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 230, damping: 22, mass: 0.9 }}
           style={{ transformStyle: 'preserve-3d' }}
-          className="relative grid w-full cursor-pointer select-none grid-cols-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38bdf8]"
+          className="relative grid w-full select-none grid-cols-1"
         >
           {/* FRONT FACE */}
           <div

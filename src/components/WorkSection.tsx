@@ -50,7 +50,7 @@ const LIGHT_SURFACE_STYLES: Record<
     shadow: 'spider-panel-cyan',
   },
   crimson: {
-    card: 'bg-[#ed3d43] text-white',
+    card: 'bg-[#b91c22] text-white',
     spotlight: 'rgba(255, 255, 255, 0.22)',
     accentTag: 'bg-white text-[#090d16]',
     shadow: 'spider-panel',
@@ -77,20 +77,20 @@ export function WorkSection({ theme, onSelectProject }: WorkSectionProps) {
   return (
     <section
       id="work"
-      className="comic-noir-bg flex flex-1 items-center px-4 py-10 sm:px-8 lg:px-14"
+      className="comic-noir-bg flex flex-1 items-center px-4 py-7 sm:px-8 sm:py-10 lg:px-14"
     >
       <div className="mx-auto w-full max-w-[1400px]">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-          className={`flex flex-col justify-between gap-6 border-b-4 pb-6 lg:flex-row lg:items-end ${
+          className={`flex flex-col justify-between gap-5 border-b-4 pb-5 sm:gap-6 sm:pb-6 lg:flex-row lg:items-end ${
             isLight ? 'border-black' : 'border-white/15'
           }`}
         >
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-3xl space-y-2.5 sm:space-y-3">
             <span
-              className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.14em] ${
+              className={`comic-skew-tag inline-block border-2 border-black px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[0.14em] sm:text-xs ${
                 isLight
                   ? 'bg-white text-[#ed3d43] shadow-[-3px_3px_0_#06b6d4,3px_3px_0_#ed3d43]'
                   : 'bg-[#facc15] text-[#090d16] shadow-[3px_3px_0_#ed3d43]'
@@ -98,7 +98,7 @@ export function WorkSection({ theme, onSelectProject }: WorkSectionProps) {
             >
               {portfolioData.workSection.eyebrow}
             </span>
-            <h1 className="font-display text-5xl uppercase italic leading-[0.94] tracking-tight sm:text-6xl">
+            <h1 className="font-display text-4xl uppercase italic leading-[0.94] tracking-tight sm:text-5xl lg:text-6xl">
               <span className={`block comic-title-shadow ${isLight ? 'text-[#0b0e17]' : 'text-white'}`}>
                 <SplitText text={portfolioData.workSection.titleLines[0]} stagger={0.025} />
               </span>
@@ -197,7 +197,13 @@ export function WorkSection({ theme, onSelectProject }: WorkSectionProps) {
                             {project.code}
                           </span>
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 border border-white/25 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-100">
+                            <span
+                              className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[10px] font-extrabold ${
+                                isLight && project.surface === 'obsidian'
+                                  ? 'border-black bg-[#090d16] text-white'
+                                  : 'border-white/25 bg-black/55 text-white'
+                              }`}
+                            >
                               {project.projectType === 'SELF PROJECT' ? (
                                 <User size={11} weight="bold" />
                               ) : (

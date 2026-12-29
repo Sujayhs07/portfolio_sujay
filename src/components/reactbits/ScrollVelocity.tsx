@@ -70,11 +70,11 @@ export function ScrollVelocity({
       className={`overflow-hidden whitespace-nowrap ${className}`}
     >
       <motion.div className="flex w-max will-change-transform" style={{ x }}>
-        <span className="shrink-0">{line}</span>
-        <span className="shrink-0" aria-hidden="true">
+        <span className="shrink-0 pr-6">{line}</span>
+        <span className="shrink-0 pr-6" aria-hidden="true">
           {line}
         </span>
-        <span className="shrink-0" aria-hidden="true">
+        <span className="shrink-0 pr-6" aria-hidden="true">
           {line}
         </span>
       </motion.div>

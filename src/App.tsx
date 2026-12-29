@@ -66,13 +66,17 @@ export default function App() {
       if (withSmash && !reducedMotion) {
         setTargetPage(nextPage);
         setTransitionId((id) => id + 1);
-        window.setTimeout(applyRoute, 230);
+        window.setTimeout(applyRoute, 480);
       } else {
         applyRoute();
       }
     },
     [activePage, reducedMotion],
   );
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activePage, activeProjectId]);
 
   useEffect(() => {
     const onHashChange = () => {

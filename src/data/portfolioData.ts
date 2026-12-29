@@ -52,11 +52,12 @@ export const portfolioData = {
     heroEyebrow: 'AI & FULL-STACK ENGINEER · PYTHON · TYPESCRIPT · THREE.JS',
     heroWordmark: 'SUJAY H S',
     heroImageSrc: '/images/sujay-hero.png',
+    avatarImageSrc: '/images/sujay-avatar.jpg',
     heroCtaLabel: 'Explore projects',
     availabilityLabel: 'Available for collaborations',
     year: '2026',
     footerTagline: 'SUJAY H S / BUILT FOR THE NEXT CHAPTER.',
-    footerNote: 'SPIDER-VERSE NOIR · COMIC PORTFOLIO · 2026',
+    footerNote: 'AI · WEB3 · 3D · FULL-STACK PORTFOLIO · 2026',
   },
   navLinks: [
     { id: 'work', label: 'PROJECTS' },

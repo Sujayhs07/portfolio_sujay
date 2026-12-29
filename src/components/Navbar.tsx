@@ -29,41 +29,43 @@ export function Navbar({ activePage, theme, onToggleTheme, onNavigate }: NavbarP
         isLight ? 'bg-white/95 text-[#090d16]' : 'bg-[#090d16]/95 text-white'
       }`}
     >
-      <div className="mx-auto flex h-[74px] max-w-[1400px] items-center justify-between px-4 sm:px-8 lg:px-14">
+      <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-2 px-3.5 sm:h-[74px] sm:px-8 lg:px-14">
         <Magnet strength={0.22}>
           <button
             type="button"
             onClick={() => handleNav('home')}
-            className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38bdf8]"
+            className="group flex min-w-0 items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38bdf8] sm:gap-3.5"
           >
             <span
-              className={`flex size-11 shrink-0 items-center justify-center border-3 border-black font-display text-xl transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-[-4deg] ${
+              className={`size-10 shrink-0 overflow-hidden border-3 border-black bg-[#090d16] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-[-4deg] sm:size-11 ${
                 isLight
-                  ? 'bg-white text-[#ed3d43] shadow-[-3px_3px_0_#06b6d4,3px_3px_0_#ed3d43]'
-                  : 'bg-[#ed3d43] text-white shadow-[-3px_3px_0_#38bdf8,3px_3px_0_#facc15]'
+                  ? 'shadow-[-3px_3px_0_#06b6d4,3px_3px_0_#ed3d43]'
+                  : 'shadow-[-3px_3px_0_#38bdf8,3px_3px_0_#facc15]'
               }`}
             >
-              {portfolioData.brand.markLetter}
+              <img
+                src={portfolioData.brand.avatarImageSrc}
+                alt="Sujay H S comic avatar"
+                className="h-full w-full object-cover object-top"
+              />
             </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-display text-lg tracking-wide">
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="whitespace-nowrap font-display text-base tracking-wide sm:text-lg">
                 {portfolioData.brand.name}
               </span>
               <span
-                className={`font-mono text-[10px] font-bold tracking-[0.14em] ${
+                className={`truncate font-mono text-[9px] font-bold tracking-[0.1em] sm:text-[10px] sm:tracking-[0.14em] ${
                   isLight ? 'text-[#0284c7]' : 'text-[#38bdf8]'
                 }`}
               >
-                {isLight
-                  ? `WHITE SPIDER · #${portfolioData.brand.year}`
-                  : `SPIDER-VERSE NOIR · #${portfolioData.brand.year}`}
+                {portfolioData.brand.descriptor}
               </span>
             </span>
           </button>
         </Magnet>
 
-        <div className="flex items-center gap-3">
-          <nav aria-label="Primary navigation" className="hidden items-center gap-2.5 md:flex">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-2.5 lg:flex">
             {[{ id: 'home', label: 'HOME' }, ...portfolioData.navLinks].map((item) => {
               const pageId = item.id as PageId;
               const isActive = activePage === pageId;
@@ -103,17 +105,9 @@ export function Navbar({ activePage, theme, onToggleTheme, onNavigate }: NavbarP
             <button
               type="button"
               onClick={(e) => onToggleTheme(e.currentTarget)}
-              aria-label={
-                isLight
-                  ? 'Switch to dark Spider-Verse Noir mode'
-                  : 'Switch to White Spider-Man light mode'
-              }
-              title={
-                isLight
-                  ? 'Switch to Spider-Verse Noir (Dark)'
-                  : 'Switch to White Spider-Man (Light)'
-              }
-              className={`relative flex size-10 items-center justify-center overflow-hidden border-2 border-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38bdf8] ${
+              aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+              title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+              className={`relative flex size-9 items-center justify-center overflow-hidden border-2 border-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38bdf8] sm:size-10 ${
                 isLight
                   ? 'bg-[#090d16] text-[#38bdf8] shadow-[-2px_2px_0_#06b6d4,3px_3px_0_#ed3d43]'
                   : 'bg-white text-[#ed3d43] shadow-[-2px_2px_0_#38bdf8,3px_3px_0_#ed3d43]'
@@ -141,7 +135,7 @@ export function Navbar({ activePage, theme, onToggleTheme, onNavigate }: NavbarP
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`flex size-10 items-center justify-center border-2 border-black shadow-[3px_3px_0_#ed3d43] md:hidden ${
+            className={`flex size-9 items-center justify-center border-2 border-black shadow-[3px_3px_0_#ed3d43] sm:size-10 lg:hidden ${
               isLight ? 'bg-white text-[#090d16]' : 'bg-[#facc15] text-[#090d16]'
             }`}
           >
@@ -153,7 +147,7 @@ export function Navbar({ activePage, theme, onToggleTheme, onNavigate }: NavbarP
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className={`border-t-3 border-black px-4 py-4 md:hidden ${
+          className={`border-t-3 border-black px-4 py-4 lg:hidden ${
             isLight ? 'bg-white' : 'bg-[#090d16]'
           }`}
         >
@@ -165,7 +159,7 @@ export function Navbar({ activePage, theme, onToggleTheme, onNavigate }: NavbarP
                   <button
                     type="button"
                     onClick={() => handleNav(item.id as PageId)}
-                    className={`block w-full border-2 border-black px-3 py-2 text-left font-mono text-xs font-extrabold tracking-[0.1em] ${
+                    className={`block w-full border-2 border-black px-3 py-2.5 text-left font-mono text-xs font-extrabold tracking-[0.1em] ${
                       isActive
                         ? isLight
                           ? 'bg-[#ed3d43] text-white shadow-[3px_3px_0_#06b6d4]'
