@@ -1,19 +1,36 @@
-import { ArrowLeft, ArrowRight, Cube } from '@phosphor-icons/react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle,
+  GithubLogo,
+  Globe,
+  User,
+  Users,
+} from '@phosphor-icons/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData, type ProjectItem } from '../data/portfolioData';
-import { ProjectArtifactCanvas } from './three/ProjectArtifactCanvas';
+import { ComicBurstBadge } from './ComicBurstBadge';
+import { DecryptedText } from './reactbits/DecryptedText';
+import { Magnet } from './reactbits/Magnet';
+import { SplitText } from './reactbits/SplitText';
+import { TiltedCard } from './reactbits/TiltedCard';
 
 interface ProjectDetailSectionProps {
   project: ProjectItem;
   onBackToWork: () => void;
-  onOpenExplore: () => void;
   onSelectProject: (project: ProjectItem) => void;
 }
+
+const POSTER_COLORS: Record<ProjectItem['surface'], string> = {
+  obsidian: 'bg-[#0b0e17] text-white',
+  cobalt: 'bg-[#1d4ed8] text-white',
+  crimson: 'bg-[#ed3d43] text-white',
+};
 
 export function ProjectDetailSection({
   project,
   onBackToWork,
-  onOpenExplore,
   onSelectProject,
 }: ProjectDetailSectionProps) {
   const reducedMotion = Boolean(useReducedMotion());
@@ -22,109 +39,177 @@ export function ProjectDetailSection({
     portfolioData.projects[(currentIndex + 1) % portfolioData.projects.length];
 
   return (
-    <section className="flex flex-1 items-center bg-[#080b12] px-4 py-10 text-white sm:px-8 lg:px-16">
+    <section className="comic-noir-bg flex flex-1 items-center px-4 py-10 text-white sm:px-8 lg:px-14">
       <div className="mx-auto w-full max-w-[1400px]">
+        {/* Top Action Bar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onBackToWork}
-            className="inline-flex items-center gap-2 border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs font-bold tracking-[0.1em] text-white transition-colors hover:border-white/50 hover:bg-white/10"
-          >
-            <ArrowLeft size={14} weight="bold" />
-            <span>ALL PROJECTS</span>
-          </button>
+          <Magnet strength={0.2}>
+            <button
+              type="button"
+              onClick={onBackToWork}
+              className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-[#faf6ea] px-4 py-2 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b0e17] shadow-[4px_4px_0_#ed3d43] transition-transform hover:-translate-y-0.5"
+            >
+              <ArrowLeft size={14} weight="bold" />
+              <span>ALL 6 PROJECTS</span>
+            </button>
+          </Magnet>
 
-          <button
-            type="button"
-            onClick={onOpenExplore}
-            className="inline-flex items-center gap-2 border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 font-mono text-xs font-bold tracking-[0.1em] text-cyan-200 transition-colors hover:border-cyan-300 hover:bg-cyan-400/20"
-          >
-            <Cube size={14} weight="bold" />
-            <span>RETURN TO 3D EXPLORE</span>
-          </button>
+          <span className="border-2 border-[#facc15] bg-[#0b0e17] px-3 py-1 font-mono text-xs font-bold tracking-[0.16em] text-[#facc15]">
+            CASE FILE #{String(currentIndex + 1).padStart(2, '0')} // {project.year}
+          </span>
         </div>
 
+        {/* Full-Spread Comic Case File */}
         <motion.div
           key={project.id}
-          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 overflow-hidden border border-white/15 bg-[#0b101a] lg:grid-cols-12"
+          initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 250, damping: 23 }}
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12"
         >
-          {/* Left: Interactive 3D Project Artifact Stage */}
-          <div className="relative min-h-[340px] bg-[#060911] lg:col-span-5 lg:min-h-[460px]">
-            <ProjectArtifactCanvas
-              mode={project.artifactMode}
-              accentHex={project.accentHex}
-              reducedMotion={reducedMotion}
-            />
-            <span className="pointer-events-none absolute bottom-3 left-3 border border-white/15 bg-[#0b101a]/85 px-2.5 py-1 font-mono text-[10px] text-[#cbd5e1]">
-              DRAG TO INSPECT 3D ARTIFACT
-            </span>
+          {/* Left Comic Cover Dossier */}
+          <div className="lg:col-span-5">
+            <TiltedCard rotateAmplitude={7} scaleOnHover={1.015}>
+              <div
+                className={`comic-panel-yellow relative flex h-full flex-col justify-between overflow-hidden p-7 ${POSTER_COLORS[project.surface]}`}
+              >
+                <div aria-hidden="true" className="comic-speed-rays pointer-events-none absolute inset-0" />
+
+                <div className="relative z-10 space-y-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="border-2 border-[#0b0e17] bg-[#facc15] px-3 py-1 font-mono text-xs font-black text-[#0b0e17]">
+                      {project.code}
+                    </span>
+                    <ComicBurstBadge
+                      label={project.liveUrl ? 'LIVE!' : 'REPO!'}
+                      bgColor={project.liveUrl ? '#10b981' : '#facc15'}
+                      className="h-12 w-20"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="inline-flex items-center gap-1.5 border border-white/30 bg-black/30 px-2.5 py-1 font-mono text-[11px] font-bold">
+                      {project.projectType === 'SELF PROJECT' ? (
+                        <User size={12} weight="bold" />
+                      ) : (
+                        <Users size={12} weight="bold" />
+                      )}
+                      <span>{project.projectType}</span>
+                    </p>
+                    <h1 className="mt-3 font-display text-4xl uppercase italic leading-[0.94] sm:text-5xl">
+                      <SplitText text={project.titleLines.join(' ')} stagger={0.025} />
+                    </h1>
+                  </div>
+
+                  <div className="border-t-2 border-white/25 pt-4">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#facc15]">
+                      ROLE // <DecryptedText text={project.role} speed={20} triggerKey={project.id} />
+                    </p>
+                    <ul className="mt-3 space-y-2">
+                      {project.deliverables.map((item) => (
+                        <li key={item} className="flex items-center gap-2 text-sm font-semibold">
+                          <CheckCircle size={16} weight="fill" className="shrink-0 text-[#facc15]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Direct Repo & Live Deploy Links */}
+                <div className="relative z-10 mt-7 flex flex-wrap gap-3 border-t-2 border-white/25 pt-5">
+                  {project.liveUrl && (
+                    <Magnet strength={0.22}>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-[#10b981] px-4 py-2.5 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+                      >
+                        <Globe size={15} weight="bold" />
+                        <span>VISIT LIVE SITE</span>
+                        <ArrowUpRight size={14} weight="bold" />
+                      </a>
+                    </Magnet>
+                  )}
+                  <Magnet strength={0.22}>
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-white px-4 py-2.5 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+                    >
+                      <GithubLogo size={15} weight="bold" />
+                      <span>GITHUB REPO</span>
+                      <ArrowUpRight size={14} weight="bold" />
+                    </a>
+                  </Magnet>
+                </div>
+              </div>
+            </TiltedCard>
           </div>
 
-          {/* Right: Case Study Breakdown */}
-          <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#315dff]">
-                  {project.code} · {project.year}
-                </p>
-                <h1 className="text-4xl font-bold leading-[0.98] tracking-tight text-white sm:text-5xl">
-                  {project.titleLines.join(' ')}
-                </h1>
-                <p className="max-w-[60ch] pt-1 text-base leading-relaxed text-[#cbd5e1]">
-                  {project.summary}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-5 sm:grid-cols-2">
-                <div>
-                  <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#9aa5b7]">
-                    CHALLENGE
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#e5e9f2]">
-                    {project.challenge}
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[11px] font-bold tracking-[0.14em] text-[#9aa5b7]">
-                    OUTCOME
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-white">{project.outcome}</p>
-                </div>
-              </div>
-
-              <div className="space-y-3 border-t border-white/10 pt-5">
-                <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#9aa5b7]">
-                  ROLE: <span className="text-white">{project.role}</span>
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.deliverables.map((item) => (
-                    <span
-                      key={item}
-                      className="border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] text-white"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+          {/* Right Comic Paper Story Panels */}
+          <div className="flex flex-col justify-between gap-5 lg:col-span-7">
+            {/* Summary Speech Panel */}
+            <div className="comic-panel bg-[#faf6ea] p-6 text-[#0b0e17]">
+              <p className="font-mono text-xs font-black uppercase tracking-[0.14em] text-[#ed3d43]">
+                MISSION BRIEF
+              </p>
+              <p className="mt-2 text-lg font-bold leading-snug sm:text-xl">{project.summary}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="border-2 border-[#0b0e17] bg-[#facc15] px-2.5 py-1 font-mono text-[11px] font-black text-[#0b0e17]"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#9aa5b7]">
-                {project.tags.join(' · ')}
-              </span>
+            {/* Challenge vs Outcome Comic Panels */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="comic-panel bg-white p-6 text-[#0b0e17]">
+                <span className="inline-block border-2 border-[#0b0e17] bg-[#ed3d43] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-white">
+                  THE CHALLENGE
+                </span>
+                <p className="mt-3 text-sm font-medium leading-relaxed text-[#1e293b]">
+                  {project.challenge}
+                </p>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => onSelectProject(nextProject)}
-                className="inline-flex items-center gap-2 bg-[#ed3d43] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.1em] text-white transition-colors hover:bg-[#dc2f35]"
-              >
-                <span>NEXT // {nextProject.titleLines.join(' ')}</span>
-                <ArrowRight size={14} weight="bold" />
-              </button>
+              <div className="comic-panel bg-[#facc15] p-6 text-[#0b0e17]">
+                <span className="inline-block border-2 border-[#0b0e17] bg-[#0b0e17] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-[#facc15]">
+                  THE OUTCOME
+                </span>
+                <p className="mt-3 text-sm font-bold leading-relaxed text-[#0b0e17]">
+                  {project.outcome}
+                </p>
+              </div>
+            </div>
+
+            {/* Next Issue Smash Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-3 border-[#0b0e17] bg-[#2563eb] p-5 text-white shadow-[6px_6px_0_#0b0e17]">
+              <div>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#facc15]">
+                  CONTINUE READING
+                </p>
+                <p className="font-display text-2xl uppercase italic tracking-wide">
+                  NEXT ISSUE: {nextProject.titleLines.join(' ')}
+                </p>
+              </div>
+              <Magnet strength={0.22}>
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(nextProject)}
+                  className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-[#facc15] px-5 py-3 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+                >
+                  <span>SMASH TO NEXT</span>
+                  <ArrowRight size={15} weight="bold" />
+                </button>
+              </Magnet>
             </div>
           </div>
         </motion.div>

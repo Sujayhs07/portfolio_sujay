@@ -1,284 +1,181 @@
-import { ArrowDownRight } from '@phosphor-icons/react';
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'motion/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowDownRight, Lightning, PaperPlaneTilt } from '@phosphor-icons/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
-import { HeroNanoStage } from './three/HeroNanoStage';
+import { ComicBurstBadge } from './ComicBurstBadge';
+import { DecryptedText } from './reactbits/DecryptedText';
+import { Magnet } from './reactbits/Magnet';
+import { RotatingText } from './reactbits/RotatingText';
+import { SplitText } from './reactbits/SplitText';
+import { TiltedCard } from './reactbits/TiltedCard';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
+  onOpenContact: () => void;
 }
 
-export function HeroSection({ onExploreProjects }: HeroSectionProps) {
+const ROLE_ROTATIONS = [
+  'AI & VOICE ENGINEER',
+  'FULL-STACK ARCHITECT',
+  'WEB3 & 3D BUILDER',
+  'PYTHON & TYPESCRIPT',
+];
+
+export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionProps) {
   const reducedMotion = Boolean(useReducedMotion());
-  const [faceRevealed, setFaceRevealed] = useState(false);
-  const [surgeCount, setSurgeCount] = useState(0);
-  const suitBoxRef = useRef<HTMLDivElement>(null);
-
-  // Tilt parallax across hero
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 140, damping: 20 });
-  const smoothY = useSpring(rawY, { stiffness: 140, damping: 20 });
-
-  const suitRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const suitRotateX = useTransform(smoothY, [-0.5, 0.5], [6, -6]);
-  const suitShiftX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const wordShiftX = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
-
-  // Cursor X-Ray Nanotech Armor-Dissolve Reveal (zero React re-renders on move)
-  const rawLensX = useMotionValue(0);
-  const rawLensY = useMotionValue(0);
-  const rawLensRadius = useMotionValue(0);
-  const rawLensAlpha = useMotionValue(0);
-
-  const lensX = useSpring(rawLensX, { stiffness: 280, damping: 28 });
-  const lensY = useSpring(rawLensY, { stiffness: 280, damping: 28 });
-  const lensRadius = useSpring(rawLensRadius, { stiffness: 260, damping: 26 });
-  const lensAlpha = useSpring(rawLensAlpha, { stiffness: 240, damping: 24 });
-
-  const armorInverseMask = useMotionTemplate`radial-gradient(circle ${lensRadius}px at ${lensX}px ${lensY}px, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.5) 78%, black 100%)`;
-  const underBodyRevealMask = useMotionTemplate`radial-gradient(circle ${lensRadius}px at ${lensX}px ${lensY}px, black 0%, black 58%, rgba(0, 0, 0, 0.45) 82%, transparent 100%)`;
-  const ringLeft = useMotionTemplate`${lensX}px`;
-  const ringTop = useMotionTemplate`${lensY}px`;
-  const ringSize = useTransform(lensRadius, (r) => Math.max(0, r * 1.72));
-
-  useEffect(() => {
-    const box = suitBoxRef.current;
-    if (!box) return;
-    if (!faceRevealed) {
-      rawLensRadius.set(0);
-      rawLensAlpha.set(0);
-      return;
-    }
-
-    const syncFaceLens = () => {
-      const rect = box.getBoundingClientRect();
-      rawLensX.set(rect.width * 0.496);
-      rawLensY.set(rect.height * 0.175);
-      rawLensRadius.set(96);
-      rawLensAlpha.set(1);
-    };
-
-    syncFaceLens();
-    const ro = new ResizeObserver(syncFaceLens);
-    ro.observe(box);
-    return () => ro.disconnect();
-  }, [faceRevealed, rawLensX, rawLensY, rawLensRadius, rawLensAlpha]);
-
-  const handleSuitPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const box = suitBoxRef.current;
-    if (!box) return;
-    const rect = box.getBoundingClientRect();
-    const localX = e.clientX - rect.left;
-    const localY = e.clientY - rect.top;
-    const nx = localX / Math.max(rect.width, 1);
-    const ny = localY / Math.max(rect.height, 1);
-
-    const inHeadRegion = nx >= 0.38 && nx <= 0.62 && ny >= 0.0 && ny <= 0.35;
-    const inTorsoRegion = nx >= 0.16 && nx <= 0.84 && ny >= 0.31 && ny <= 1.0;
-
-    if (inHeadRegion || inTorsoRegion) {
-      rawLensX.set(localX);
-      rawLensY.set(localY);
-      rawLensRadius.set(112);
-      rawLensAlpha.set(1);
-    } else if (!faceRevealed) {
-      rawLensRadius.set(0);
-      rawLensAlpha.set(0);
-    }
-  };
-
-  const handleSuitPointerLeave = () => {
-    if (faceRevealed) {
-      const box = suitBoxRef.current;
-      if (box) {
-        const rect = box.getBoundingClientRect();
-        rawLensX.set(rect.width * 0.496);
-        rawLensY.set(rect.height * 0.175);
-        rawLensRadius.set(96);
-        rawLensAlpha.set(1);
-      }
-    } else {
-      rawLensRadius.set(0);
-      rawLensAlpha.set(0);
-    }
-  };
-
-  const triggerSurge = useCallback(() => {
-    setSurgeCount((c) => c + 1);
-  }, []);
 
   return (
     <section
       id="top"
-      onPointerMove={(e) => {
-        if (reducedMotion) return;
-        const rect = e.currentTarget.getBoundingClientRect();
-        rawX.set((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5);
-        rawY.set((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5);
-      }}
-      onPointerLeave={() => {
-        rawX.set(0);
-        rawY.set(0);
-      }}
-      className="hero-emerald-stage relative flex flex-1 w-full flex-col justify-between overflow-hidden px-4 pt-5 sm:px-8 lg:px-16"
+      className="comic-noir-bg relative flex flex-1 w-full items-center overflow-hidden px-4 py-6 text-white sm:px-8 lg:px-14"
     >
-      {/* Top centered eyebrow matching Figma 3:3 */}
-      <motion.p
-        initial={reducedMotion ? false : { opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-20 text-center font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#cbd5e1]"
-      >
-        {portfolioData.brand.heroEyebrow}
-      </motion.p>
+      {/* Subtle Comic Speed Rays Behind Cover */}
+      <div aria-hidden="true" className="comic-speed-rays pointer-events-none absolute inset-0" />
 
-      {/* Center Stage: Giant Display Wordmark behind Mark 50 Half-Body Nano Suit */}
-      <div className="perspective-stage relative mx-auto flex w-full max-w-[1400px] flex-1 items-end justify-center pt-2">
-        <motion.h1
-          style={reducedMotion ? undefined : { x: wordShiftX }}
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute inset-x-0 top-[23%] z-0 flex -translate-y-1/2 select-none items-center justify-center whitespace-nowrap text-center font-display text-[19vw] leading-[0.86] tracking-[-0.02em] text-[#f2f0e6] sm:text-[15.5vw] lg:text-[13.4rem]"
-        >
-          {portfolioData.brand.heroWordmark}
-        </motion.h1>
-
-        {/* Three.js 3D Holographic Rings, Particles & Reactor Shockwave Layer */}
-        <div className="pointer-events-none absolute inset-0 z-10">
-          <HeroNanoStage
-            faceRevealed={faceRevealed}
-            surgeCount={surgeCount}
-            reducedMotion={reducedMotion}
-          />
-        </div>
-
-        {/* Interactive 3D Parallax Half-Body Mark 50 Suit with Cursor X-Ray Reveal Underneath */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        {/* Left: Comic Cover Masthead + Speech Balloon */}
         <motion.div
-          onClick={triggerSurge}
-          role="button"
-          tabIndex={0}
-          aria-label="Interactive Mark 50 Nano Suit. Hover over armor to reveal person underneath, click to surge Arc Reactor."
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              triggerSurge();
-            }
-          }}
-          style={
-            reducedMotion
-              ? undefined
-              : {
-                  rotateY: suitRotateY,
-                  rotateX: suitRotateX,
-                  x: suitShiftX,
-                  transformStyle: 'preserve-3d',
-                }
-          }
-          whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-          className="group relative z-20 -mb-6 flex h-[70dvh] max-h-[660px] min-h-[380px] origin-bottom cursor-pointer items-end justify-center select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+          initial={reducedMotion ? false : { opacity: 0, x: -24, scale: 0.98 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+          className="space-y-5 lg:col-span-7"
         >
-          <div
-            ref={suitBoxRef}
-            onPointerMove={handleSuitPointerMove}
-            onPointerLeave={handleSuitPointerLeave}
-            className="relative h-full"
-          >
-            {/* Under-Armor Half-Body Photo (only visible inside cursor reveal window) */}
-            <motion.img
-              src={portfolioData.brand.heroUnderArmorSrc}
-              alt="Creator half-body fitted beneath Mark 50 armor"
-              draggable={false}
-              style={{
-                maskImage: underBodyRevealMask,
-                WebkitMaskImage: underBodyRevealMask,
-              }}
-              className="pointer-events-none absolute inset-0 z-10 block h-full w-full object-contain object-bottom"
-            />
+          {/* Issue Corner Stamp + Rotating Role Tag */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="comic-skew-tag inline-block border-3 border-[#0b0e17] bg-[#facc15] px-3 py-1 font-mono text-xs font-black uppercase tracking-wider text-[#0b0e17] shadow-[4px_4px_0_#ed3d43]">
+              ISSUE #01 · {portfolioData.brand.year}
+            </span>
+            <span className="inline-flex items-center gap-2 border-2 border-white/80 bg-[#2563eb] px-3 py-1 font-mono text-xs font-bold tracking-wider text-white shadow-[3px_3px_0_#0b0e17]">
+              <Lightning size={14} weight="fill" className="text-[#facc15]" />
+              <RotatingText texts={ROLE_ROTATIONS} />
+            </span>
+          </div>
 
-            {/* Top Mark 50 Armor (dissolves inside cursor reveal window) */}
-            <motion.img
-              src={portfolioData.brand.heroImageSrc}
-              alt="Mark 50 Bleeding Edge Nano Suit half-body portrait"
-              draggable={false}
-              style={{
-                maskImage: armorInverseMask,
-                WebkitMaskImage: armorInverseMask,
-              }}
-              className="relative z-20 block h-full w-auto object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.8)]"
-            />
+          {/* Giant SplitText Comic Masthead */}
+          <div>
+            <h1 className="font-display text-6xl uppercase italic leading-[0.9] tracking-tight text-white comic-title-shadow sm:text-7xl lg:text-[92px]">
+              <SplitText text={portfolioData.brand.heroWordmark} delay={0.05} stagger={0.04} />
+            </h1>
+            <p className="mt-3 font-mono text-xs font-bold tracking-[0.16em] text-[#38bdf8]">
+              <DecryptedText text={portfolioData.brand.heroEyebrow} speed={18} />
+            </p>
+          </div>
 
-            {/* Chest Inverted-Triangle Arc Reactor Pulse Glow (46.3%, 55.7%) */}
-            <motion.span
-              key={surgeCount}
-              initial={{ scale: 0.75, opacity: 0.95 }}
-              animate={
-                reducedMotion
-                  ? { scale: 1, opacity: 0.45 }
-                  : { scale: [0.95, 1.55, 1], opacity: [0.9, 0.35, 0.55] }
-              }
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          {/* Comic Speech Bubble with Tail */}
+          <div className="relative max-w-xl border-3 border-[#0b0e17] bg-[#faf6ea] p-5 text-[#0b0e17] shadow-[7px_7px_0_#ed3d43]">
+            <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#ed3d43]">
+              ORIGIN BRIEF // PLAYER ONE
+            </p>
+            <p className="mt-1.5 text-sm font-semibold leading-relaxed sm:text-base">
+              {portfolioData.aboutSection.lead}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {portfolioData.aboutSection.highlights.map((badge) => (
+                <span
+                  key={badge}
+                  className="border-2 border-[#0b0e17] bg-[#facc15] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#0b0e17]"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
+            {/* Speech Tail */}
+            <svg
               aria-hidden="true"
-              className="pointer-events-none absolute left-[46.3%] top-[55.7%] z-30 size-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/60 blur-md"
-            />
-
-            {/* Cursor-Tracking Stark Nanotech Scanner Ring */}
-            <motion.div
-              aria-hidden="true"
-              style={{
-                left: ringLeft,
-                top: ringTop,
-                width: ringSize,
-                height: ringSize,
-                opacity: lensAlpha,
-              }}
-              className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/80 shadow-[0_0_24px_rgba(56,189,248,0.65)]"
+              viewBox="0 0 36 28"
+              className="hidden lg:block absolute -right-8 top-10 h-7 w-9"
             >
-              <span className="absolute inset-2 rounded-full border border-dashed border-emerald-300/70" />
-            </motion.div>
+              <polygon points="0,2 34,14 0,26" fill="#0b0e17" />
+              <polygon points="0,5 28,14 0,23" fill="#faf6ea" />
+            </svg>
+          </div>
+
+          {/* Magnetic Comic Action Buttons */}
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <Magnet strength={0.25}>
+              <button
+                type="button"
+                onClick={onExploreProjects}
+                className="group inline-flex items-center gap-2.5 border-3 border-[#0b0e17] bg-[#ed3d43] px-6 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-white shadow-[5px_5px_0_#facc15] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+              >
+                <span>SMASH INTO 6 PROJECTS</span>
+                <ArrowDownRight
+                  size={17}
+                  weight="bold"
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                />
+              </button>
+            </Magnet>
+
+            <Magnet strength={0.22}>
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-white px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[#0b0e17] shadow-[5px_5px_0_#2563eb] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+              >
+                <PaperPlaneTilt size={15} weight="bold" />
+                <span>OPEN TRANSMISSION</span>
+              </button>
+            </Magnet>
           </div>
         </motion.div>
-      </div>
 
-      {/* Bottom Interactive HUD Controls matching Figma 3:3 */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-7 z-30 px-4 sm:px-8 lg:px-16">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={onExploreProjects}
-            className="pointer-events-auto inline-flex items-center gap-2.5 border border-white/25 bg-[#0b101a]/80 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-150 hover:border-cyan-400/60 hover:bg-[#0b101a] active:scale-[0.98]"
-          >
-            <span className="whitespace-nowrap">{portfolioData.brand.heroCtaLabel}</span>
-            <ArrowDownRight size={16} weight="bold" />
-          </button>
+        {/* Right: Comic Cover Framed Portrait (TiltedCard) */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.9, rotate: 3 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 240, damping: 22, delay: 0.08 }}
+          className="mx-auto w-full max-w-[430px] lg:col-span-5"
+        >
+          <TiltedCard rotateAmplitude={10} scaleOnHover={1.03}>
+            <div className="relative border-4 border-[#0b0e17] bg-[#faf6ea] p-3 text-[#0b0e17] shadow-[10px_10px_0_#ed3d43]">
+              {/* Top Cover Barcode / Issue Header */}
+              <div className="flex items-center justify-between border-b-3 border-[#0b0e17] pb-2">
+                <div className="flex items-center gap-2">
+                  <span className="border-2 border-[#0b0e17] bg-[#ed3d43] px-2 py-0.5 font-mono text-[11px] font-black text-white">
+                    25¢
+                  </span>
+                  <span className="font-mono text-[11px] font-black uppercase tracking-wider">
+                    SUJAY COMICS
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-700">
+                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                  {portfolioData.brand.availabilityLabel}
+                </span>
+              </div>
 
-          <button
-            type="button"
-            onClick={() => setFaceRevealed((prev) => !prev)}
-            aria-pressed={faceRevealed}
-            className="pointer-events-auto inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#0b101a]/85 px-4 py-2.5 text-xs font-medium text-[#f2f0e6] backdrop-blur-sm transition-all duration-150 hover:border-emerald-400/60 hover:text-white active:scale-[0.98]"
-          >
-            <span
-              className={`size-2 rounded-full transition-colors ${
-                faceRevealed ? 'bg-cyan-400' : 'bg-emerald-400'
-              }`}
-              aria-hidden="true"
-            />
-            <span className="whitespace-nowrap">
-              {faceRevealed
-                ? portfolioData.brand.faceToggleOpenLabel
-                : portfolioData.brand.faceToggleClosedLabel}
-            </span>
-          </button>
-        </div>
+              {/* Portrait Frame with Halftone + Speed Backdrop */}
+              <div className="comic-cobalt-bg relative mt-2.5 overflow-hidden border-3 border-[#0b0e17]">
+                <div
+                  aria-hidden="true"
+                  className="comic-halftone-corner pointer-events-none absolute inset-0 opacity-40"
+                />
+                <img
+                  src={portfolioData.brand.heroImageSrc}
+                  alt="Sujay H S comic cover portrait"
+                  className="relative z-10 mx-auto h-[320px] w-full object-cover object-top sm:h-[370px]"
+                />
+
+                {/* Top-Right Jagged Comic Burst */}
+                <ComicBurstBadge
+                  label="POW!"
+                  bgColor="#facc15"
+                  className="absolute right-2 top-2 z-20 h-14 w-24 rotate-6"
+                />
+
+                {/* Bottom Comic Caption Banner */}
+                <div className="relative z-20 flex items-center justify-between border-t-3 border-[#0b0e17] bg-[#facc15] px-3 py-2">
+                  <span className="font-display text-sm uppercase tracking-wider text-[#0b0e17]">
+                    FEATURING: SUJAY H S
+                  </span>
+                  <span className="font-mono text-[10px] font-black text-[#ed3d43]">
+                    6 LIVE REPOS ★
+                  </span>
+                </div>
+              </div>
+            </div>
+          </TiltedCard>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,11 +1,15 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { TraitPolyhedronCanvas } from './three/TraitPolyhedronCanvas';
+import { ComicBurstBadge } from './ComicBurstBadge';
+import { DecryptedText } from './reactbits/DecryptedText';
+import { Magnet } from './reactbits/Magnet';
+import { SplitText } from './reactbits/SplitText';
+import { TiltedCard } from './reactbits/TiltedCard';
 
 export function AboutSection() {
   const reducedMotion = Boolean(useReducedMotion());
-  const [activeTraitId, setActiveTraitId] = useState<string>(portfolioData.traits[1].id);
+  const [activeTraitId, setActiveTraitId] = useState<string>(portfolioData.traits[0].id);
 
   const activeTrait =
     portfolioData.traits.find((t) => t.id === activeTraitId) ?? portfolioData.traits[0];
@@ -13,88 +17,152 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="flex flex-1 items-center bg-[#f4f2ec] px-4 py-16 text-[#0b101a] sm:px-8 lg:px-16"
+      className="comic-paper-bg flex flex-1 items-center px-4 py-10 text-[#0b0e17] sm:px-8 lg:px-14"
     >
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        {/* Left: Headline + Interactive 3D Trait Core */}
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        {/* Left: Origin Header + Hero Portrait Mini-Panel */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, x: -20 }}
+          initial={reducedMotion ? false : { opacity: 0, x: -24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-6 lg:col-span-5"
+          transition={{ type: 'spring', stiffness: 250, damping: 24 }}
+          className="space-y-5 lg:col-span-5"
         >
-          <p className="font-mono text-xs font-bold text-[#ed3d43]">
+          <span className="comic-skew-tag inline-block border-2 border-[#0b0e17] bg-[#ed3d43] px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.12em] text-white shadow-[3px_3px_0_#0b0e17]">
             {portfolioData.aboutSection.kicker}
-          </p>
-          <h1 className="text-4xl font-bold leading-[0.98] tracking-tight text-[#0b101a] sm:text-5xl">
-            {portfolioData.aboutSection.titleLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
+          </span>
+
+          <h1 className="font-display text-5xl uppercase italic leading-[0.94] tracking-tight text-[#0b0e17] sm:text-6xl">
+            <SplitText text={portfolioData.aboutSection.titleLines[0]} stagger={0.025} />
+            <span className="block text-[#2563eb]">
+              <SplitText
+                text={portfolioData.aboutSection.titleLines[1]}
+                delay={0.14}
+                stagger={0.025}
+              />
+            </span>
           </h1>
 
-          <div className="relative h-64 w-full border border-[#0b101a]/15 bg-white/75">
-            <TraitPolyhedronCanvas
-              geometry={activeTrait.geometry}
-              accentHex={activeTrait.accentHex}
-              reducedMotion={reducedMotion}
-            />
-            <span className="pointer-events-none absolute bottom-2 left-2 z-10 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0b101a]">
-              DRAG TO SPIN 3D CORE
-            </span>
-          </div>
+          {/* Comic Hero Character Card */}
+          <TiltedCard rotateAmplitude={8} scaleOnHover={1.02}>
+            <div className="comic-panel flex items-center gap-4 bg-[#0b0e17] p-4 text-white">
+              <div className="relative h-28 w-24 shrink-0 overflow-hidden border-3 border-[#facc15] bg-[#1d4ed8]">
+                <img
+                  src={portfolioData.brand.heroImageSrc}
+                  alt="Sujay H S portrait"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-xl uppercase italic text-[#facc15]">
+                    PLAYER ONE
+                  </span>
+                  <ComicBurstBadge label="DEV!" bgColor="#ed3d43" textColor="#ffffff" className="h-9 w-16" />
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {portfolioData.aboutSection.highlights.map((badge) => (
+                    <span
+                      key={badge}
+                      className="border border-white/25 bg-white/10 px-2 py-0.5 font-mono text-[10px] font-bold text-white"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </TiltedCard>
         </motion.div>
 
-        {/* Right: Story + Interactive Trait Switcher */}
+        {/* Right: Speech Bubble Story + Stack Panels + Pillar Switcher */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, x: 20 }}
+          initial={reducedMotion ? false : { opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.42, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-6 lg:col-span-7"
+          transition={{ type: 'spring', stiffness: 250, damping: 24, delay: 0.06 }}
+          className="space-y-5 lg:col-span-7"
         >
-          <p className="text-xl font-bold leading-snug text-[#0b101a] sm:text-2xl">
-            {portfolioData.aboutSection.lead}
-          </p>
-          <p className="max-w-[65ch] text-base leading-relaxed text-[#4b5563]">
-            {portfolioData.aboutSection.body}
-          </p>
+          {/* Bio Speech Panel */}
+          <div className="comic-panel bg-white p-6">
+            <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#2563eb]">
+              ORIGIN STORY // CHAPTER 01
+            </p>
+            <p className="mt-2 text-lg font-bold leading-snug text-[#0b0e17] sm:text-xl">
+              {portfolioData.aboutSection.lead}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#334155] sm:text-base">
+              {portfolioData.aboutSection.body}
+            </p>
+          </div>
 
+          {/* 3 Tech Stack Comic Boxes */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {portfolioData.aboutSection.stack.map((group, idx) => (
+              <div
+                key={group.label}
+                className={`comic-panel-sm p-4 ${
+                  idx === 0
+                    ? 'bg-[#facc15] text-[#0b0e17]'
+                    : idx === 1
+                      ? 'bg-[#2563eb] text-white'
+                      : 'bg-[#0b0e17] text-white'
+                }`}
+              >
+                <p className="font-mono text-[10px] font-black tracking-[0.14em] opacity-85">
+                  {group.label}
+                </p>
+                <p className="mt-1.5 text-xs font-bold leading-relaxed">
+                  {group.items.join(' · ')}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive Pillar Tabs */}
           <div
             className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
             role="tablist"
-            aria-label="Creative principles"
+            aria-label="Engineering focus pillars"
           >
             {portfolioData.traits.map((trait) => {
               const selected = trait.id === activeTrait.id;
               return (
-                <button
-                  key={trait.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveTraitId(trait.id)}
-                  className={`px-4 py-3 text-left font-mono text-[11px] font-bold tracking-[0.1em] transition-all active:scale-[0.98] ${
-                    selected
-                      ? 'bg-[#315dff] text-white'
-                      : 'bg-[#0b101a] text-white hover:bg-[#1a2234]'
-                  }`}
-                >
-                  {trait.label}
-                </button>
+                <Magnet key={trait.id} strength={0.14} padding={12} className="w-full">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveTraitId(trait.id)}
+                    className={`w-full border-3 border-[#0b0e17] px-4 py-3 text-left font-mono text-[11px] font-black tracking-[0.08em] transition-transform hover:-translate-y-0.5 ${
+                      selected
+                        ? 'bg-[#ed3d43] text-white shadow-[4px_4px_0_#0b0e17]'
+                        : 'bg-white text-[#0b0e17] shadow-[3px_3px_0_#0b0e17]'
+                    }`}
+                  >
+                    {trait.label}
+                  </button>
+                </Magnet>
               );
             })}
           </div>
 
-          <div className="border border-[#0b101a]/15 bg-white p-6">
+          {/* Active Pillar Dossier */}
+          <motion.div
+            key={activeTrait.id}
+            initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+            className="comic-panel-crimson bg-[#0b0e17] p-5 text-white"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-[#0b101a]">{activeTrait.headline}</h2>
-              <span className="font-mono text-[11px] font-semibold text-[#315dff]">
-                {activeTrait.focusMetric}
+              <h2 className="font-display text-2xl uppercase italic tracking-wide text-[#facc15]">
+                {activeTrait.headline}
+              </h2>
+              <span className="border border-[#38bdf8] bg-[#38bdf8]/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#38bdf8]">
+                <DecryptedText text={activeTrait.focusMetric} speed={18} triggerKey={activeTrait.id} />
               </span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">{activeTrait.detail}</p>
-          </div>
+            <p className="mt-2 text-sm leading-relaxed text-slate-200">{activeTrait.detail}</p>
+          </motion.div>
         </motion.div>
       </div>
     </section>

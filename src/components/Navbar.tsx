@@ -2,7 +2,8 @@ import { List, X } from '@phosphor-icons/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import type { PageId } from './MarvelPageTransition';
+import type { PageId } from './ComicSmashTransition';
+import { Magnet } from './reactbits/Magnet';
 
 interface NavbarProps {
   activePage: PageId;
@@ -19,65 +20,53 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b101a]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-4 sm:px-8 lg:px-16">
-        <button
-          type="button"
-          onClick={() => handleNav('home')}
-          className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315dff]"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center bg-[#ed3d43] text-base font-bold text-white transition-transform duration-200 group-hover:scale-105">
-            {portfolioData.brand.markLetter}
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-[15px] font-bold tracking-tight text-white">
-              {portfolioData.brand.name}
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.12em] text-[#9aa5b7]">
-              {portfolioData.brand.descriptor}
-            </span>
-          </span>
-        </button>
-
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+    <header className="sticky top-0 z-40 border-b-4 border-[#0b0e17] bg-[#faf6ea] text-[#0b0e17]">
+      <div className="mx-auto flex h-[74px] max-w-[1400px] items-center justify-between px-4 sm:px-8 lg:px-14">
+        <Magnet strength={0.22}>
           <button
             type="button"
             onClick={() => handleNav('home')}
-            aria-current={activePage === 'home' ? 'page' : undefined}
-            className={`relative whitespace-nowrap py-2 text-xs font-bold tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315dff] ${
-              activePage === 'home' ? 'text-white' : 'text-[#9aa5b7] hover:text-white'
-            }`}
+            className="group flex items-center gap-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ed3d43]"
           >
-            HOME
-            {activePage === 'home' && (
-              <motion.span
-                layoutId={reducedMotion ? undefined : 'nav-active-bar'}
-                className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ed3d43]"
-              />
-            )}
+            <span className="flex size-11 shrink-0 items-center justify-center border-3 border-[#0b0e17] bg-[#ed3d43] font-display text-xl text-white shadow-[3px_3px_0_#0b0e17] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:rotate-[-4deg]">
+              {portfolioData.brand.markLetter}
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-lg tracking-wide text-[#0b0e17]">
+                {portfolioData.brand.name}
+              </span>
+              <span className="font-mono text-[10px] font-bold tracking-[0.12em] text-[#ed3d43]">
+                ISSUE #{portfolioData.brand.year} · COMIC EDITION
+              </span>
+            </span>
           </button>
+        </Magnet>
 
-          {portfolioData.navLinks.map((item) => {
+        <nav aria-label="Primary navigation" className="hidden items-center gap-2.5 md:flex">
+          {[{ id: 'home', label: 'HOME' }, ...portfolioData.navLinks].map((item) => {
             const pageId = item.id as PageId;
             const isActive = activePage === pageId;
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleNav(pageId)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative whitespace-nowrap py-2 text-xs font-bold tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315dff] ${
-                  isActive ? 'text-white' : 'text-[#9aa5b7] hover:text-white'
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId={reducedMotion ? undefined : 'nav-active-bar'}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ed3d43]"
-                  />
-                )}
-              </button>
+              <Magnet key={item.id} strength={0.18} padding={20}>
+                <button
+                  type="button"
+                  onClick={() => handleNav(pageId)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative whitespace-nowrap border-2 px-3.5 py-1.5 font-mono text-xs font-extrabold tracking-[0.1em] transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563eb] ${
+                    isActive
+                      ? 'border-[#0b0e17] bg-[#facc15] text-[#0b0e17] shadow-[3px_3px_0_#0b0e17]'
+                      : 'border-transparent text-[#0b0e17] hover:border-[#0b0e17] hover:bg-white'
+                  }`}
+                >
+                  {isActive && !reducedMotion && (
+                    <motion.span
+                      layoutId="comic-nav-dot"
+                      className="mr-1.5 inline-block size-2 rounded-full bg-[#ed3d43]"
+                    />
+                  )}
+                  {item.label}
+                </button>
+              </Magnet>
             );
           })}
         </nav>
@@ -87,7 +76,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex size-10 items-center justify-center border border-white/15 text-white transition-colors hover:border-white/40 md:hidden"
+          className="flex size-10 items-center justify-center border-3 border-[#0b0e17] bg-[#facc15] text-[#0b0e17] shadow-[3px_3px_0_#0b0e17] md:hidden"
         >
           {mobileOpen ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
         </button>
@@ -96,33 +85,27 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-[#0b101a] px-4 py-4 md:hidden"
+          className="border-t-3 border-[#0b0e17] bg-[#faf6ea] px-4 py-4 md:hidden"
         >
-          <ul className="flex flex-col gap-2">
-            <li>
-              <button
-                type="button"
-                onClick={() => handleNav('home')}
-                className={`block w-full py-2 text-left text-xs font-bold tracking-[0.14em] ${
-                  activePage === 'home' ? 'text-[#ed3d43]' : 'text-[#e5e9f2]'
-                }`}
-              >
-                HOME
-              </button>
-            </li>
-            {portfolioData.navLinks.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => handleNav(item.id as PageId)}
-                  className={`block w-full py-2 text-left text-xs font-bold tracking-[0.14em] ${
-                    activePage === item.id ? 'text-[#ed3d43]' : 'text-[#e5e9f2]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+          <ul className="grid grid-cols-2 gap-2">
+            {[{ id: 'home', label: 'HOME' }, ...portfolioData.navLinks].map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleNav(item.id as PageId)}
+                    className={`block w-full border-2 border-[#0b0e17] px-3 py-2 text-left font-mono text-xs font-extrabold tracking-[0.1em] ${
+                      isActive
+                        ? 'bg-[#facc15] text-[#0b0e17] shadow-[3px_3px_0_#0b0e17]'
+                        : 'bg-white text-[#0b0e17]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       )}
