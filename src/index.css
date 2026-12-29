@@ -5,7 +5,8 @@
   --font-sans: "Space Grotesk", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-ink: #0b0e17;
+  --color-ink: #090d16;
+  --color-noir-panel: #111827;
   --color-paper: #faf6ea;
   --color-crimson: #ed3d43;
   --color-cobalt: #2563eb;
@@ -16,8 +17,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #0b0e17;
-    color: #0b0e17;
+    background-color: #090d16;
+    color: #f8fafc;
     scroll-behavior: smooth;
   }
 
@@ -27,69 +28,88 @@
   }
 }
 
-.comic-paper-bg {
-  background-color: #faf6ea;
-  background-image: radial-gradient(rgba(11, 14, 23, 0.1) 1.35px, transparent 1.35px);
-  background-size: 14px 14px;
-}
-
 .comic-noir-bg {
-  background-color: #0b0e17;
-  background-image: radial-gradient(rgba(250, 204, 21, 0.11) 1.35px, transparent 1.35px);
-  background-size: 16px 16px;
+  background-color: #090d16;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(237, 61, 67, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.35px, transparent 1.35px);
+  background-size: 100% 100%, 100% 100%, 15px 15px;
 }
 
 .comic-crimson-bg {
-  background-color: #ed3d43;
-  background-image: radial-gradient(rgba(11, 14, 23, 0.16) 1.6px, transparent 1.6px);
+  background-color: #b91c22;
+  background-image: radial-gradient(rgba(9, 13, 22, 0.25) 1.6px, transparent 1.6px);
   background-size: 12px 12px;
 }
 
 .comic-cobalt-bg {
-  background-color: #1d4ed8;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.4px, transparent 1.4px);
-  background-size: 12px 12px;
+  background-color: #0f1b3d;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+    radial-gradient(rgba(56, 189, 248, 0.16) 1.4px, transparent 1.4px);
+  background-size: 100% 100%, 13px 13px;
 }
 
 .comic-halftone-corner {
-  background-image: radial-gradient(rgba(11, 14, 23, 0.22) 1.8px, transparent 1.8px);
+  background-image: radial-gradient(rgba(56, 189, 248, 0.24) 1.8px, transparent 1.8px);
   background-size: 8px 8px;
 }
 
 .comic-speed-rays {
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(250, 204, 21, 0.08) 0deg 4deg,
-    transparent 4deg 14deg
+    rgba(250, 204, 21, 0.06) 0deg 3deg,
+    transparent 3deg 13deg
   );
 }
 
-.comic-panel {
-  border: 3px solid #0b0e17;
-  box-shadow: 6px 6px 0px #0b0e17;
+.spider-panel {
+  border: 3px solid #000000;
+  box-shadow: -4px 4px 0px #38bdf8, 6px 6px 0px #ed3d43;
 }
 
-.comic-panel-sm {
-  border: 3px solid #0b0e17;
-  box-shadow: 4px 4px 0px #0b0e17;
-}
-
-.comic-panel-crimson {
-  border: 3px solid #0b0e17;
-  box-shadow: 6px 6px 0px #ed3d43;
-}
-
-.comic-panel-yellow {
-  border: 3px solid #0b0e17;
+.spider-panel-yellow {
+  border: 3px solid #000000;
   box-shadow: 6px 6px 0px #facc15;
 }
 
+.spider-panel-cyan {
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #38bdf8;
+}
+
+.spider-panel-crimson {
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #ed3d43;
+}
+
+.comic-panel {
+  border: 3px solid #000000;
+  box-shadow: 6px 6px 0px #ed3d43;
+}
+
+.comic-panel-sm {
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.comic-panel-yellow {
+  border: 3px solid #000000;
+  box-shadow: -4px 4px 0px #38bdf8, 6px 6px 0px #facc15;
+}
+
+.comic-panel-crimson {
+  border: 3px solid #000000;
+  box-shadow: -4px 4px 0px #38bdf8, 6px 6px 0px #ed3d43;
+}
+
 .comic-title-shadow {
-  text-shadow: 4px 4px 0px #ed3d43, 7px 7px 0px #0b0e17;
+  text-shadow: -3px 0px 0px #38bdf8, 4px 4px 0px #ed3d43, 7px 7px 0px #000000;
 }
 
 .comic-title-shadow-dark {
-  text-shadow: 4px 4px 0px #0b0e17;
+  text-shadow: -3px 0px 0px #38bdf8, 4px 4px 0px #ed3d43, 6px 6px 0px #000000;
 }
 
 .comic-skew-tag {

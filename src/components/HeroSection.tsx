@@ -32,7 +32,7 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
       <div aria-hidden="true" className="comic-speed-rays pointer-events-none absolute inset-0" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        {/* Left: Comic Cover Masthead + Speech Balloon */}
+        {/* Left: Spider-Verse Noir Cover Masthead + Speech Balloon */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, x: -24, scale: 0.98 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -41,16 +41,16 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
         >
           {/* Issue Corner Stamp + Rotating Role Tag */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="comic-skew-tag inline-block border-3 border-[#0b0e17] bg-[#facc15] px-3 py-1 font-mono text-xs font-black uppercase tracking-wider text-[#0b0e17] shadow-[4px_4px_0_#ed3d43]">
-              ISSUE #01 · {portfolioData.brand.year}
+            <span className="comic-skew-tag inline-block border-3 border-black bg-[#facc15] px-3 py-1 font-mono text-xs font-black uppercase tracking-wider text-[#090d16] shadow-[4px_4px_0_#ed3d43]">
+              NOIR ISSUE #01 · {portfolioData.brand.year}
             </span>
-            <span className="inline-flex items-center gap-2 border-2 border-white/80 bg-[#2563eb] px-3 py-1 font-mono text-xs font-bold tracking-wider text-white shadow-[3px_3px_0_#0b0e17]">
+            <span className="inline-flex items-center gap-2 border-2 border-[#38bdf8] bg-[#111827] px-3 py-1 font-mono text-xs font-bold tracking-wider text-[#38bdf8] shadow-[3px_3px_0_#000]">
               <Lightning size={14} weight="fill" className="text-[#facc15]" />
               <RotatingText texts={ROLE_ROTATIONS} />
             </span>
           </div>
 
-          {/* Giant SplitText Comic Masthead */}
+          {/* Giant SplitText Chromatic Comic Masthead */}
           <div>
             <h1 className="font-display text-6xl uppercase italic leading-[0.9] tracking-tight text-white comic-title-shadow sm:text-7xl lg:text-[92px]">
               <SplitText text={portfolioData.brand.heroWordmark} delay={0.05} stagger={0.04} />
@@ -60,19 +60,19 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
             </p>
           </div>
 
-          {/* Comic Speech Bubble with Tail */}
-          <div className="relative max-w-xl border-3 border-[#0b0e17] bg-[#faf6ea] p-5 text-[#0b0e17] shadow-[7px_7px_0_#ed3d43]">
-            <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#ed3d43]">
+          {/* Noir Speech Balloon with Chromatic Shadow */}
+          <div className="spider-panel relative max-w-xl bg-[#111827] p-5 text-white">
+            <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#facc15]">
               ORIGIN BRIEF // PLAYER ONE
             </p>
-            <p className="mt-1.5 text-sm font-semibold leading-relaxed sm:text-base">
+            <p className="mt-1.5 text-sm font-medium leading-relaxed text-slate-100 sm:text-base">
               {portfolioData.aboutSection.lead}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {portfolioData.aboutSection.highlights.map((badge) => (
                 <span
                   key={badge}
-                  className="border-2 border-[#0b0e17] bg-[#facc15] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#0b0e17]"
+                  className="border-2 border-black bg-[#facc15] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-[#090d16]"
                 >
                   {badge}
                 </span>
@@ -84,8 +84,8 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
               viewBox="0 0 36 28"
               className="hidden lg:block absolute -right-8 top-10 h-7 w-9"
             >
-              <polygon points="0,2 34,14 0,26" fill="#0b0e17" />
-              <polygon points="0,5 28,14 0,23" fill="#faf6ea" />
+              <polygon points="0,2 34,14 0,26" fill="#000000" />
+              <polygon points="0,5 28,14 0,23" fill="#111827" />
             </svg>
           </div>
 
@@ -95,7 +95,7 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
               <button
                 type="button"
                 onClick={onExploreProjects}
-                className="group inline-flex items-center gap-2.5 border-3 border-[#0b0e17] bg-[#ed3d43] px-6 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-white shadow-[5px_5px_0_#facc15] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+                className="group inline-flex items-center gap-2.5 border-3 border-black bg-[#ed3d43] px-6 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-white shadow-[-3px_3px_0_#38bdf8,5px_5px_0_#facc15] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
               >
                 <span>SMASH INTO 6 PROJECTS</span>
                 <ArrowDownRight
@@ -110,16 +110,16 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-white px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-[#0b0e17] shadow-[5px_5px_0_#2563eb] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+                className="inline-flex items-center gap-2 border-3 border-[#38bdf8] bg-[#090d16] px-5 py-3.5 font-mono text-xs font-black uppercase tracking-[0.12em] text-white shadow-[5px_5px_0_#2563eb] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
               >
-                <PaperPlaneTilt size={15} weight="bold" />
+                <PaperPlaneTilt size={15} weight="bold" className="text-[#facc15]" />
                 <span>OPEN TRANSMISSION</span>
               </button>
             </Magnet>
           </div>
         </motion.div>
 
-        {/* Right: Comic Cover Framed Portrait (TiltedCard) */}
+        {/* Right: Spider-Verse Noir Framed Portrait (TiltedCard) */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, scale: 0.9, rotate: 3 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -127,32 +127,32 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
           className="mx-auto w-full max-w-[430px] lg:col-span-5"
         >
           <TiltedCard rotateAmplitude={10} scaleOnHover={1.03}>
-            <div className="relative border-4 border-[#0b0e17] bg-[#faf6ea] p-3 text-[#0b0e17] shadow-[10px_10px_0_#ed3d43]">
-              {/* Top Cover Barcode / Issue Header */}
-              <div className="flex items-center justify-between border-b-3 border-[#0b0e17] pb-2">
+            <div className="spider-panel relative border-4 border-white bg-[#111827] p-3 text-white">
+              {/* Top Cover Issue Header */}
+              <div className="flex items-center justify-between border-b-2 border-white/20 pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="border-2 border-[#0b0e17] bg-[#ed3d43] px-2 py-0.5 font-mono text-[11px] font-black text-white">
-                    25¢
+                  <span className="border-2 border-black bg-[#ed3d43] px-2 py-0.5 font-mono text-[11px] font-black text-white">
+                    NOIR
                   </span>
-                  <span className="font-mono text-[11px] font-black uppercase tracking-wider">
+                  <span className="font-mono text-[11px] font-black uppercase tracking-wider text-[#facc15]">
                     SUJAY COMICS
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-700">
-                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-400">
+                  <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
                   {portfolioData.brand.availabilityLabel}
                 </span>
               </div>
 
-              {/* Portrait Frame with Halftone + Speed Backdrop */}
-              <div className="comic-cobalt-bg relative mt-2.5 overflow-hidden border-3 border-[#0b0e17]">
+              {/* Portrait Frame with Halftone + Chromatic Backdrop */}
+              <div className="comic-cobalt-bg relative mt-2.5 overflow-hidden border-3 border-black">
                 <div
                   aria-hidden="true"
-                  className="comic-halftone-corner pointer-events-none absolute inset-0 opacity-40"
+                  className="comic-halftone-corner pointer-events-none absolute inset-0 opacity-60"
                 />
                 <img
                   src={portfolioData.brand.heroImageSrc}
-                  alt="Sujay H S comic cover portrait"
+                  alt="Sujay H S Spider-Verse Noir cover portrait"
                   className="relative z-10 mx-auto h-[320px] w-full object-cover object-top sm:h-[370px]"
                 />
 
@@ -164,11 +164,11 @@ export function HeroSection({ onExploreProjects, onOpenContact }: HeroSectionPro
                 />
 
                 {/* Bottom Comic Caption Banner */}
-                <div className="relative z-20 flex items-center justify-between border-t-3 border-[#0b0e17] bg-[#facc15] px-3 py-2">
-                  <span className="font-display text-sm uppercase tracking-wider text-[#0b0e17]">
+                <div className="relative z-20 flex items-center justify-between border-t-3 border-black bg-[#090d16] px-3 py-2">
+                  <span className="font-display text-sm uppercase tracking-wider text-[#facc15]">
                     FEATURING: SUJAY H S
                   </span>
-                  <span className="font-mono text-[10px] font-black text-[#ed3d43]">
+                  <span className="font-mono text-[10px] font-black text-[#38bdf8]">
                     6 LIVE REPOS ★
                   </span>
                 </div>

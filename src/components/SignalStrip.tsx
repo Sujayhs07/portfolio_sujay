@@ -9,9 +9,9 @@ interface SignalStripProps {
 
 export function SignalStrip({ onContinue }: SignalStripProps) {
   return (
-    <footer className="w-full shrink-0 border-t-4 border-[#0b0e17] bg-[#facc15] text-[#0b0e17]">
+    <footer className="w-full shrink-0 border-t-4 border-black bg-[#111827] text-white">
       {/* React Bits ScrollVelocity Comic Ticker */}
-      <div className="border-b-2 border-[#0b0e17] bg-[#0b0e17] py-1.5 font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#facc15]">
+      <div className="border-b-2 border-black bg-[#facc15] py-1.5 font-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#090d16]">
         <ScrollVelocity
           velocity={26}
           texts={[
@@ -65,7 +65,7 @@ export function SignalStrip({ onContinue }: SignalStripProps) {
           <button
             type="button"
             onClick={onContinue}
-            className="inline-flex items-center gap-1.5 border-2 border-[#0b0e17] bg-[#ed3d43] px-3.5 py-1.5 font-mono text-[11px] font-black uppercase tracking-[0.12em] text-white shadow-[3px_3px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 border-2 border-black bg-[#ed3d43] px-3.5 py-1.5 font-mono text-[11px] font-black uppercase tracking-[0.12em] text-white shadow-[3px_3px_0_#facc15] transition-transform hover:-translate-y-0.5"
           >
             <span>NEXT ISSUE: WORK</span>
             <ArrowRight size={13} weight="bold" />

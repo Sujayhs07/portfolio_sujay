@@ -122,7 +122,7 @@ export function ShelfSection() {
               <Ps5DiscComicIllustration active={isActive && !reducedMotion} />
             )}
 
-            <p className="border-2 border-[#0b0e17] bg-[#faf6ea] p-4 text-sm font-semibold leading-relaxed text-[#0b0e17] shadow-[4px_4px_0_#0b0e17]">
+            <p className="border-2 border-black bg-[#090d16]/90 p-4 text-sm font-medium leading-relaxed text-slate-100 shadow-[4px_4px_0_#000]">
               {universe.description}
             </p>
           </div>

@@ -10,22 +10,25 @@ import { TiltedCard } from './reactbits/TiltedCard';
 
 const SURFACE_STYLES: Record<
   ProjectItem['surface'],
-  { card: string; spotlight: string; accentTag: string }
+  { card: string; spotlight: string; accentTag: string; shadow: string }
 > = {
   obsidian: {
-    card: 'bg-[#0b0e17] text-white',
-    spotlight: 'rgba(250, 204, 21, 0.2)',
-    accentTag: 'bg-[#facc15] text-[#0b0e17]',
+    card: 'bg-[#111827] text-white',
+    spotlight: 'rgba(250, 204, 21, 0.16)',
+    accentTag: 'bg-[#facc15] text-[#090d16]',
+    shadow: 'spider-panel-yellow',
   },
   cobalt: {
-    card: 'bg-[#1d4ed8] text-white',
-    spotlight: 'rgba(56, 189, 248, 0.24)',
-    accentTag: 'bg-white text-[#0b0e17]',
+    card: 'bg-[#0f1f4a] text-white',
+    spotlight: 'rgba(56, 189, 248, 0.22)',
+    accentTag: 'bg-[#38bdf8] text-[#090d16]',
+    shadow: 'spider-panel-cyan',
   },
   crimson: {
-    card: 'bg-[#ed3d43] text-white',
-    spotlight: 'rgba(255, 255, 255, 0.2)',
-    accentTag: 'bg-[#facc15] text-[#0b0e17]',
+    card: 'bg-[#2a1019] text-white',
+    spotlight: 'rgba(237, 61, 67, 0.24)',
+    accentTag: 'bg-[#ed3d43] text-white',
+    shadow: 'spider-panel-crimson',
   },
 };
 
@@ -46,23 +49,23 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
   return (
     <section
       id="work"
-      className="comic-paper-bg flex flex-1 items-center px-4 py-10 text-[#0b0e17] sm:px-8 lg:px-14"
+      className="comic-noir-bg flex flex-1 items-center px-4 py-10 text-white sm:px-8 lg:px-14"
     >
       <div className="mx-auto w-full max-w-[1400px]">
-        {/* Comic Issue Masthead */}
+        {/* Spider-Verse Noir Issue Masthead */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-          className="flex flex-col justify-between gap-6 border-b-4 border-[#0b0e17] pb-6 lg:flex-row lg:items-end"
+          className="flex flex-col justify-between gap-6 border-b-4 border-white/15 pb-6 lg:flex-row lg:items-end"
         >
           <div className="max-w-3xl space-y-3">
-            <span className="comic-skew-tag inline-block border-2 border-[#0b0e17] bg-[#facc15] px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.14em] text-[#0b0e17] shadow-[3px_3px_0_#0b0e17]">
+            <span className="comic-skew-tag inline-block border-2 border-black bg-[#facc15] px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.14em] text-[#090d16] shadow-[3px_3px_0_#ed3d43]">
               {portfolioData.workSection.eyebrow}
             </span>
-            <h1 className="font-display text-5xl uppercase italic leading-[0.94] tracking-tight text-[#0b0e17] sm:text-6xl">
+            <h1 className="font-display text-5xl uppercase italic leading-[0.94] tracking-tight text-white comic-title-shadow sm:text-6xl">
               <SplitText text={portfolioData.workSection.titleLines[0]} stagger={0.025} />
-              <span className="block text-[#ed3d43]">
+              <span className="block text-[#facc15]">
                 <SplitText
                   text={portfolioData.workSection.titleLines[1]}
                   delay={0.14}
@@ -70,7 +73,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 />
               </span>
             </h1>
-            <p className="max-w-[62ch] text-sm font-medium leading-relaxed text-[#1e293b] sm:text-base">
+            <p className="max-w-[62ch] text-sm font-medium leading-relaxed text-slate-300 sm:text-base">
               {portfolioData.workSection.subtitle}
             </p>
           </div>
@@ -90,10 +93,10 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveFilter(cat)}
-                    className={`border-3 border-[#0b0e17] px-3.5 py-2 font-mono text-xs font-black tracking-[0.1em] transition-transform hover:-translate-y-0.5 ${
+                    className={`border-2 px-3.5 py-2 font-mono text-xs font-black tracking-[0.1em] transition-transform hover:-translate-y-0.5 ${
                       active
-                        ? 'bg-[#ed3d43] text-white shadow-[4px_4px_0_#0b0e17]'
-                        : 'bg-white text-[#0b0e17] shadow-[3px_3px_0_#0b0e17]'
+                        ? 'border-black bg-[#ed3d43] text-white shadow-[-2px_2px_0_#38bdf8,4px_4px_0_#facc15]'
+                        : 'border-white/20 bg-[#111827] text-slate-200 shadow-[3px_3px_0_#000]'
                     }`}
                   >
                     {cat}
@@ -104,7 +107,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
           </div>
         </motion.div>
 
-        {/* 6-Panel Comic Grid */}
+        {/* 6-Panel Spider-Verse Noir Grid */}
         <motion.div
           layout
           className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -127,12 +130,12 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                 <TiltedCard rotateAmplitude={8} scaleOnHover={1.025}>
                   <SpotlightCard
                     spotlightColor={style.spotlight}
-                    className={`comic-panel group relative flex h-full min-h-[275px] flex-col justify-between p-6 ${style.card}`}
+                    className={`${style.shadow} group relative flex h-full min-h-[275px] flex-col justify-between p-6 ${style.card}`}
                   >
                     {/* Halftone Accent Corner */}
                     <div
                       aria-hidden="true"
-                      className="comic-halftone-corner pointer-events-none absolute right-0 top-0 h-24 w-24 opacity-40"
+                      className="comic-halftone-corner pointer-events-none absolute right-0 top-0 h-24 w-24 opacity-50"
                     />
 
                     <button
@@ -143,12 +146,12 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                       <div className="space-y-3.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span
-                            className={`border-2 border-[#0b0e17] px-2.5 py-0.5 font-mono text-[10px] font-black tracking-[0.12em] ${style.accentTag}`}
+                            className={`border-2 border-black px-2.5 py-0.5 font-mono text-[10px] font-black tracking-[0.12em] ${style.accentTag}`}
                           >
                             {project.code}
                           </span>
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 border-2 border-[#0b0e17] bg-white px-2 py-0.5 font-mono text-[10px] font-extrabold text-[#0b0e17]">
+                            <span className="inline-flex items-center gap-1 border border-white/25 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-extrabold text-slate-100">
                               {project.projectType === 'SELF PROJECT' ? (
                                 <User size={11} weight="bold" />
                               ) : (
@@ -160,33 +163,33 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                               <ComicBurstBadge
                                 label="LIVE!"
                                 bgColor="#10b981"
-                                textColor="#0b0e17"
+                                textColor="#090d16"
                                 className="h-9 w-16"
                               />
                             )}
                           </div>
                         </div>
 
-                        <h2 className="font-display text-3xl uppercase italic leading-[0.96] tracking-tight sm:text-[34px]">
+                        <h2 className="font-display text-3xl uppercase italic leading-[0.96] tracking-tight text-white sm:text-[34px]">
                           <span className="block">{project.titleLines[0]}</span>
                           <span className="block">{project.titleLines[1]}</span>
                         </h2>
 
-                        <p className="text-sm leading-relaxed text-white/90">{project.summary}</p>
+                        <p className="text-sm leading-relaxed text-slate-300">{project.summary}</p>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between gap-2 border-t-2 border-white/25 pt-3.5">
+                      <div className="mt-5 flex items-center justify-between gap-2 border-t-2 border-white/15 pt-3.5">
                         <div className="flex flex-wrap gap-1.5">
                           {project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="border border-white/35 bg-black/25 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider"
+                              className="border border-white/25 bg-black/40 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-slate-200"
                             >
                               {tag}
                             </span>
                           ))}
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 border-2 border-[#0b0e17] bg-[#facc15] px-2.5 py-1 font-mono text-[10px] font-black text-[#0b0e17] transition-transform group-hover:translate-x-0.5">
+                        <span className="inline-flex shrink-0 items-center gap-1 border-2 border-black bg-[#facc15] px-2.5 py-1 font-mono text-[10px] font-black text-[#090d16] transition-transform group-hover:translate-x-0.5">
                           {project.liveUrl ? <Globe size={12} weight="bold" /> : null}
                           <span>OPEN</span>
                           <ArrowUpRight size={13} weight="bold" />

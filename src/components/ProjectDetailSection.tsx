@@ -152,16 +152,18 @@ export function ProjectDetailSection({
           {/* Right Comic Paper Story Panels */}
           <div className="flex flex-col justify-between gap-5 lg:col-span-7">
             {/* Summary Speech Panel */}
-            <div className="comic-panel bg-[#faf6ea] p-6 text-[#0b0e17]">
-              <p className="font-mono text-xs font-black uppercase tracking-[0.14em] text-[#ed3d43]">
+            <div className="spider-panel-cyan bg-[#111827] p-6 text-white">
+              <p className="font-mono text-xs font-black uppercase tracking-[0.14em] text-[#38bdf8]">
                 MISSION BRIEF
               </p>
-              <p className="mt-2 text-lg font-bold leading-snug sm:text-xl">{project.summary}</p>
+              <p className="mt-2 text-lg font-bold leading-snug text-white sm:text-xl">
+                {project.summary}
+              </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="border-2 border-[#0b0e17] bg-[#facc15] px-2.5 py-1 font-mono text-[11px] font-black text-[#0b0e17]"
+                    className="border-2 border-black bg-[#facc15] px-2.5 py-1 font-mono text-[11px] font-black text-[#090d16]"
                   >
                     {tag}
                   </span>
@@ -171,20 +173,20 @@ export function ProjectDetailSection({
 
             {/* Challenge vs Outcome Comic Panels */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div className="comic-panel bg-white p-6 text-[#0b0e17]">
-                <span className="inline-block border-2 border-[#0b0e17] bg-[#ed3d43] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-white">
+              <div className="spider-panel-crimson bg-[#111827] p-6 text-white">
+                <span className="inline-block border-2 border-black bg-[#ed3d43] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-white">
                   THE CHALLENGE
                 </span>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-[#1e293b]">
+                <p className="mt-3 text-sm font-medium leading-relaxed text-slate-300">
                   {project.challenge}
                 </p>
               </div>
 
-              <div className="comic-panel bg-[#facc15] p-6 text-[#0b0e17]">
-                <span className="inline-block border-2 border-[#0b0e17] bg-[#0b0e17] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-[#facc15]">
+              <div className="spider-panel-yellow bg-[#161f33] p-6 text-white">
+                <span className="inline-block border-2 border-black bg-[#facc15] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-[#090d16]">
                   THE OUTCOME
                 </span>
-                <p className="mt-3 text-sm font-bold leading-relaxed text-[#0b0e17]">
+                <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-100">
                   {project.outcome}
                 </p>
               </div>
