@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData, type ProjectItem } from '../data/portfolioData';
+import type { ThemeMode } from '../hooks/useTheme';
 import { ComicBurstBadge } from './ComicBurstBadge';
 import { DecryptedText } from './reactbits/DecryptedText';
 import { Magnet } from './reactbits/Magnet';
@@ -17,6 +18,7 @@ import { SplitText } from './reactbits/SplitText';
 import { TiltedCard } from './reactbits/TiltedCard';
 
 interface ProjectDetailSectionProps {
+  theme: ThemeMode;
   project: ProjectItem;
   onBackToWork: () => void;
   onSelectProject: (project: ProjectItem) => void;
@@ -29,17 +31,19 @@ const POSTER_COLORS: Record<ProjectItem['surface'], string> = {
 };
 
 export function ProjectDetailSection({
+  theme,
   project,
   onBackToWork,
   onSelectProject,
 }: ProjectDetailSectionProps) {
   const reducedMotion = Boolean(useReducedMotion());
+  const isLight = theme === 'light';
   const currentIndex = portfolioData.projects.findIndex((p) => p.id === project.id);
   const nextProject =
     portfolioData.projects[(currentIndex + 1) % portfolioData.projects.length];
 
   return (
-    <section className="comic-noir-bg flex flex-1 items-center px-4 py-10 text-white sm:px-8 lg:px-14">
+    <section className="comic-noir-bg flex flex-1 items-center px-4 py-10 sm:px-8 lg:px-14">
       <div className="mx-auto w-full max-w-[1400px]">
         {/* Top Action Bar */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -47,14 +51,20 @@ export function ProjectDetailSection({
             <button
               type="button"
               onClick={onBackToWork}
-              className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-[#faf6ea] px-4 py-2 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b0e17] shadow-[4px_4px_0_#ed3d43] transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 border-3 border-black bg-white px-4 py-2 font-mono text-xs font-black uppercase tracking-[0.1em] text-[#0b0e17] shadow-[-2px_2px_0_#06b6d4,4px_4px_0_#ed3d43] transition-transform hover:-translate-y-0.5"
             >
               <ArrowLeft size={14} weight="bold" />
               <span>ALL 6 PROJECTS</span>
             </button>
           </Magnet>
 
-          <span className="border-2 border-[#facc15] bg-[#0b0e17] px-3 py-1 font-mono text-xs font-bold tracking-[0.16em] text-[#facc15]">
+          <span
+            className={`border-2 px-3 py-1 font-mono text-xs font-bold tracking-[0.16em] ${
+              isLight
+                ? 'border-black bg-white text-[#090d16] shadow-[-2px_2px_0_#06b6d4,3px_3px_0_#ed3d43]'
+                : 'border-[#facc15] bg-[#0b0e17] text-[#facc15]'
+            }`}
+          >
             CASE FILE #{String(currentIndex + 1).padStart(2, '0')} // {project.year}
           </span>
         </div>
@@ -77,7 +87,7 @@ export function ProjectDetailSection({
 
                 <div className="relative z-10 space-y-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="border-2 border-[#0b0e17] bg-[#facc15] px-3 py-1 font-mono text-xs font-black text-[#0b0e17]">
+                    <span className="border-2 border-black bg-[#facc15] px-3 py-1 font-mono text-xs font-black text-[#0b0e17]">
                       {project.code}
                     </span>
                     <ComicBurstBadge
@@ -124,7 +134,7 @@ export function ProjectDetailSection({
                         href={project.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-[#10b981] px-4 py-2.5 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-2 border-3 border-black bg-[#10b981] px-4 py-2.5 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5"
                       >
                         <Globe size={15} weight="bold" />
                         <span>VISIT LIVE SITE</span>
@@ -137,7 +147,7 @@ export function ProjectDetailSection({
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-white px-4 py-2.5 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 border-3 border-black bg-white px-4 py-2.5 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5"
                     >
                       <GithubLogo size={15} weight="bold" />
                       <span>GITHUB REPO</span>
@@ -149,16 +159,21 @@ export function ProjectDetailSection({
             </TiltedCard>
           </div>
 
-          {/* Right Comic Paper Story Panels */}
+          {/* Right Story Panels */}
           <div className="flex flex-col justify-between gap-5 lg:col-span-7">
-            {/* Summary Speech Panel */}
-            <div className="spider-panel-cyan bg-[#111827] p-6 text-white">
-              <p className="font-mono text-xs font-black uppercase tracking-[0.14em] text-[#38bdf8]">
+            <div
+              className={`spider-panel-cyan p-6 ${
+                isLight ? 'bg-white text-[#0b0e17]' : 'bg-[#111827] text-white'
+              }`}
+            >
+              <p
+                className={`font-mono text-xs font-black uppercase tracking-[0.14em] ${
+                  isLight ? 'text-[#2563eb]' : 'text-[#38bdf8]'
+                }`}
+              >
                 MISSION BRIEF
               </p>
-              <p className="mt-2 text-lg font-bold leading-snug text-white sm:text-xl">
-                {project.summary}
-              </p>
+              <p className="mt-2 text-lg font-bold leading-snug sm:text-xl">{project.summary}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
@@ -171,29 +186,42 @@ export function ProjectDetailSection({
               </div>
             </div>
 
-            {/* Challenge vs Outcome Comic Panels */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div className="spider-panel-crimson bg-[#111827] p-6 text-white">
+              <div
+                className={`spider-panel-crimson p-6 ${
+                  isLight ? 'bg-white text-[#0b0e17]' : 'bg-[#111827] text-white'
+                }`}
+              >
                 <span className="inline-block border-2 border-black bg-[#ed3d43] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-white">
                   THE CHALLENGE
                 </span>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-slate-300">
+                <p
+                  className={`mt-3 text-sm font-medium leading-relaxed ${
+                    isLight ? 'text-[#334155]' : 'text-slate-300'
+                  }`}
+                >
                   {project.challenge}
                 </p>
               </div>
 
-              <div className="spider-panel-yellow bg-[#161f33] p-6 text-white">
-                <span className="inline-block border-2 border-black bg-[#facc15] px-2.5 py-0.5 font-mono text-[10px] font-black uppercase text-[#090d16]">
+              <div
+                className={`spider-panel-yellow p-6 ${
+                  isLight ? 'bg-white text-[#090d16]' : 'bg-[#161f33] text-white'
+                }`}
+              >
+                <span
+                  className={`inline-block border-2 border-black px-2.5 py-0.5 font-mono text-[10px] font-black uppercase ${
+                    isLight ? 'bg-[#06b6d4] text-[#090d16]' : 'bg-[#facc15] text-[#090d16]'
+                  }`}
+                >
                   THE OUTCOME
                 </span>
-                <p className="mt-3 text-sm font-semibold leading-relaxed text-slate-100">
-                  {project.outcome}
-                </p>
+                <p className="mt-3 text-sm font-semibold leading-relaxed">{project.outcome}</p>
               </div>
             </div>
 
             {/* Next Issue Smash Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-3 border-[#0b0e17] bg-[#2563eb] p-5 text-white shadow-[6px_6px_0_#0b0e17]">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-3 border-black bg-[#2563eb] p-5 text-white shadow-[6px_6px_0_#000]">
               <div>
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#facc15]">
                   CONTINUE READING
@@ -206,7 +234,7 @@ export function ProjectDetailSection({
                 <button
                   type="button"
                   onClick={() => onSelectProject(nextProject)}
-                  className="inline-flex items-center gap-2 border-3 border-[#0b0e17] bg-[#facc15] px-5 py-3 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#0b0e17] transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 border-3 border-black bg-[#facc15] px-5 py-3 font-mono text-xs font-black uppercase text-[#0b0e17] shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5"
                 >
                   <span>SMASH TO NEXT</span>
                   <ArrowRight size={15} weight="bold" />

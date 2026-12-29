@@ -1,19 +1,31 @@
 import { ArrowRight, EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import { portfolioData } from '../data/portfolioData';
+import type { ThemeMode } from '../hooks/useTheme';
 import { Magnet } from './reactbits/Magnet';
 import { ScrollVelocity } from './reactbits/ScrollVelocity';
 
 interface SignalStripProps {
+  theme: ThemeMode;
   onContinue: () => void;
 }
 
-export function SignalStrip({ onContinue }: SignalStripProps) {
+export function SignalStrip({ theme, onContinue }: SignalStripProps) {
+  const isLight = theme === 'light';
+
   return (
-    <footer className="w-full shrink-0 border-t-4 border-black bg-[#111827] text-white">
+    <footer
+      className={`w-full shrink-0 border-t-4 border-black transition-colors duration-300 ${
+        isLight ? 'bg-white text-[#090d16]' : 'bg-[#111827] text-white'
+      }`}
+    >
       {/* React Bits ScrollVelocity Comic Ticker */}
-      <div className="border-b-2 border-black bg-[#facc15] py-1.5 font-mono text-[11px] font-black uppercase tracking-[0.18em] text-[#090d16]">
+      <div
+        className={`border-b-2 border-black py-2 font-mono text-xs font-black uppercase tracking-[0.16em] ${
+          isLight ? 'bg-[#ed3d43] text-white' : 'bg-[#facc15] text-[#090d16]'
+        }`}
+      >
         <ScrollVelocity
-          velocity={26}
+          velocity={2.4}
           texts={[
             'SUJAY H S',
             'AI & FULL-STACK ENGINEER',
@@ -33,7 +45,10 @@ export function SignalStrip({ onContinue }: SignalStripProps) {
           <span className="hidden sm:inline">AI &amp; FULL-STACK SOFTWARE ENGINEER</span>
         </div>
 
-        <nav aria-label="Footer social links" className="flex flex-wrap items-center gap-4 font-mono text-[11px] font-extrabold">
+        <nav
+          aria-label="Footer social links"
+          className="flex flex-wrap items-center gap-4 font-mono text-[11px] font-extrabold"
+        >
           <a
             href="https://github.com/Sujayhs07"
             target="_blank"
@@ -65,9 +80,13 @@ export function SignalStrip({ onContinue }: SignalStripProps) {
           <button
             type="button"
             onClick={onContinue}
-            className="inline-flex items-center gap-1.5 border-2 border-black bg-[#ed3d43] px-3.5 py-1.5 font-mono text-[11px] font-black uppercase tracking-[0.12em] text-white shadow-[3px_3px_0_#facc15] transition-transform hover:-translate-y-0.5"
+            className={`inline-flex items-center gap-1.5 border-2 border-black px-3.5 py-1.5 font-mono text-[11px] font-black uppercase tracking-[0.12em] transition-transform hover:-translate-y-0.5 ${
+              isLight
+                ? 'bg-[#090d16] text-white shadow-[3px_3px_0_#06b6d4]'
+                : 'bg-[#ed3d43] text-white shadow-[3px_3px_0_#facc15]'
+            }`}
           >
-            <span>NEXT ISSUE: WORK</span>
+            <span>NEXT PAGE: PROJECTS</span>
             <ArrowRight size={13} weight="bold" />
           </button>
         </Magnet>

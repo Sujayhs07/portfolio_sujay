@@ -28,13 +28,19 @@ export interface TraitItem {
   accentHex: string;
 }
 
-export interface ShelfUniverse {
-  id: 'marvel' | 'ps5';
+export interface InterestItem {
+  id: string;
+  code: string;
   kicker: string;
   titleLines: [string, string];
   description: string;
-  surface: 'crimson' | 'playstation';
-  interactiveHint: string;
+  surface: 'obsidian' | 'cobalt' | 'crimson';
+  visual: 'voice' | 'mesh3d' | 'hackathon' | 'cinema' | 'audio' | 'custom';
+  actionIdleLabel: string;
+  actionActiveLabel: string;
+  burstIdle: string;
+  burstActive: string;
+  tags: string[];
   stats: { label: string; value: string }[];
 }
 
@@ -50,12 +56,12 @@ export const portfolioData = {
     availabilityLabel: 'Available for collaborations',
     year: '2026',
     footerTagline: 'SUJAY H S / BUILT FOR THE NEXT CHAPTER.',
-    footerNote: 'INTERACTIVE 3D PORTFOLIO CONCEPT · 2026',
+    footerNote: 'SPIDER-VERSE NOIR · COMIC PORTFOLIO · 2026',
   },
   navLinks: [
-    { id: 'work', label: 'WORK' },
+    { id: 'work', label: 'PROJECTS' },
     { id: 'about', label: 'ABOUT' },
-    { id: 'shelf', label: 'PROJECT SHELF' },
+    { id: 'shelf', label: 'INTERESTS' },
     { id: 'contact', label: 'CONTACT' },
   ],
   signalStrip: {
@@ -64,7 +70,7 @@ export const portfolioData = {
     right: 'CONTINUE?',
   },
   workSection: {
-    eyebrow: 'SELECTED WORK / GITHUB REPOSITORIES',
+    eyebrow: 'PROJECTS / GITHUB REPOSITORIES',
     titleLines: ['SHIPPED SYSTEMS.', 'REAL IMPACT.'],
     subtitle:
       'Six AI, Web3, 3D vision, civic voice, and database applications engineered across solo builds and team collaborations.',
@@ -244,38 +250,109 @@ export const portfolioData = {
       accentHex: '#10b981',
     },
   ] satisfies TraitItem[],
-  shelfSection: {
-    eyebrow: 'OFF THE CLOCK / ALWAYS ON THE RADAR',
-    title: 'MY TWO INFINITE UNIVERSES.',
+  interestsSection: {
+    eyebrow: 'INTEREST RECORD / BEYOND THE REPO',
+    titleLines: ['THINGS THAT', 'FUEL MY CRAFT.'],
+    subtitle:
+      'A live comic record of my core technical obsessions and off-the-clock inspirations—from AI voice research and 3D vision to 24-hour hackathons, cinema, and podcasts.',
   },
-  universes: [
+  interests: [
     {
-      id: 'marvel',
-      kicker: 'THE COMIC-BOOK SIDE',
-      titleLines: ['MARVEL', 'ENERGY.'],
+      id: 'ai-voice-research',
+      code: '01 / AI & VOICE',
+      kicker: 'RESEARCH & EXPERIMENTATION',
+      titleLines: ['AI & VOICE', 'AGENTS.'],
       description:
-        'Big-hearted heroes, impossible odds, and stories that make you believe in the comeback.',
+        'Exploring sub-150ms conversational speech pipelines, bilingual voice synthesis, and multi-LLM arbitration with Gemini, Claude, LiveKit, and Murf Falcon.',
+      surface: 'cobalt',
+      visual: 'voice',
+      actionIdleLabel: 'PULSE VOICE WAVE',
+      actionActiveLabel: 'MUTE WAVEFORM',
+      burstIdle: 'AI',
+      burstActive: 'LIVE!',
+      tags: ['LLMS', 'VOICE AI', 'WEBRTC'],
+      stats: [
+        { label: 'FOCUS', value: 'Low-Latency Speech + Evaluation' },
+        { label: 'STACK', value: 'Gemini · Claude · LiveKit · Murf' },
+      ],
+    },
+    {
+      id: 'vision-3d-coding',
+      code: '02 / 3D & CODE',
+      kicker: 'VISUAL COMPUTING',
+      titleLines: ['3D VISION &', 'CREATIVE CODE.'],
+      description:
+        'Turning 2D photos into 3D geometry on CPU pipelines and pairing computer vision with tactile 60fps interactive UI experiments.',
+      surface: 'obsidian',
+      visual: 'mesh3d',
+      actionIdleLabel: 'SCAN 3D MESH',
+      actionActiveLabel: 'LOCK WIREFRAME',
+      burstIdle: '3D',
+      burstActive: 'SCAN!',
+      tags: ['OPENCV', 'OPEN3D', 'REACT BITS'],
+      stats: [
+        { label: 'FOCUS', value: 'Photogrammetry + Motion UI' },
+        { label: 'TOOLS', value: 'OpenCV · Open3D · Three.js' },
+      ],
+    },
+    {
+      id: 'hackathons-building',
+      code: '03 / SPRINTS',
+      kicker: 'RAPID EXECUTION',
+      titleLines: ['24-HOUR', 'HACKATHONS.'],
+      description:
+        'Going from blank whiteboard to tested, live-deployed products under tight 24-hour clocks—shipping real solutions like Kisan Saathi with teams.',
       surface: 'crimson',
-      interactiveHint: 'Drag to orbit the Arc Core · Click to surge power',
+      visual: 'hackathon',
+      actionIdleLabel: 'IGNITE SPRINT',
+      actionActiveLabel: 'RESET TIMER',
+      burstIdle: '24H',
+      burstActive: 'SHIP!',
+      tags: ['RAPID MVP', 'TEAMWORK', '24H BUILD'],
       stats: [
-        { label: 'FAVORITE ERA', value: 'Invincible Iron Man / Spider-Verse' },
-        { label: 'SIGNATURE ARTIFACT', value: 'Mk-VII Palladium Core' },
+        { label: 'MINDSET', value: 'Ship Fast · Test · Deploy Live' },
+        { label: 'HIGHLIGHT', value: '25/25 Tests in 24H Build' },
       ],
     },
     {
-      id: 'ps5',
-      kicker: 'THE LIVING ROOM SIDE',
-      titleLines: ['PS5', 'DISC EDITION.'],
+      id: 'movies-web-series',
+      code: '04 / SCREEN',
+      kicker: 'STORYTELLING & DIRECTION',
+      titleLines: ['MOVIES &', 'WEB SERIES.'],
       description:
-        'The ritual matters: choose the disc, make the space, press play, and disappear into another world.',
-      surface: 'playstation',
-      interactiveHint: 'Drag to inspect · Click to eject or spin the disc',
+        'Big fan of high-craft sci-fi, thrillers, and stylized animated storytelling—always studying pacing, cinematography, and visual world-building.',
+      surface: 'obsidian',
+      visual: 'cinema',
+      actionIdleLabel: 'ROLL REEL',
+      actionActiveLabel: 'PAUSE REEL',
+      burstIdle: 'FILM',
+      burstActive: 'PLAY!',
+      tags: ['SCI-FI', 'THRILLERS', 'STORY'],
       stats: [
-        { label: 'FAVORITE RITUAL', value: 'Physical Disc + Midnight Launch' },
-        { label: 'SIGNATURE HARDWARE', value: 'DualSense Haptic Core' },
+        { label: 'DRAWN TO', value: 'Tight Pacing & Visual Worlds' },
+        { label: 'FORMAT', value: 'Feature Films · Limited Series' },
       ],
     },
-  ] satisfies ShelfUniverse[],
+    {
+      id: 'music-podcasts',
+      code: '05 / AUDIO',
+      kicker: 'DAILY SOUNDTRACK',
+      titleLines: ['MUSIC & TECH', 'PODCASTS.'],
+      description:
+        'Deep-focus playlists during late-night coding sessions paired with founder, AI engineering, and startup podcasts on system design and product craft.',
+      surface: 'cobalt',
+      visual: 'audio',
+      actionIdleLabel: 'SPIN TRACK',
+      actionActiveLabel: 'PAUSE AUDIO',
+      burstIdle: 'AUDIO',
+      burstActive: 'ON AIR',
+      tags: ['PLAYLISTS', 'TECH TALKS', 'STARTUPS'],
+      stats: [
+        { label: 'CODING FUEL', value: 'Focus Beats + Late-Night Lo-Fi' },
+        { label: 'LISTEN TO', value: 'AI Builders & Startup Stories' },
+      ],
+    },
+  ] satisfies InterestItem[],
   contactSection: {
     kicker: 'YOUR NEXT ISSUE STARTS HERE',
     titleLines: ['LET’S MAKE', 'SOMETHING', 'LEGENDARY.'],

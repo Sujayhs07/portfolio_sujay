@@ -12,6 +12,7 @@ import { ShelfSection } from './components/ShelfSection';
 import { SignalStrip } from './components/SignalStrip';
 import { WorkSection } from './components/WorkSection';
 import { portfolioData, type ProjectItem } from './data/portfolioData';
+import { useTheme } from './hooks/useTheme';
 
 const VALID_PAGES: PageId[] = ['home', 'work', 'project', 'about', 'shelf', 'contact'];
 
@@ -22,6 +23,8 @@ function readHashRoute(): { page: PageId; projectId: string | null } {
     const exists = portfolioData.projects.some((p) => p.id === pid);
     return exists ? { page: 'project', projectId: pid } : { page: 'work', projectId: null };
   }
+  if (raw === 'projects') return { page: 'work', projectId: null };
+  if (raw === 'interests') return { page: 'shelf', projectId: null };
   const page = raw as PageId;
   return VALID_PAGES.includes(page) && page !== 'project'
     ? { page, projectId: null }
@@ -30,6 +33,7 @@ function readHashRoute(): { page: PageId; projectId: string | null } {
 
 export default function App() {
   const reducedMotion = Boolean(useReducedMotion());
+  const { theme, toggleTheme } = useTheme();
   const initialRoute = readHashRoute();
   const [activePage, setActivePage] = useState<PageId>(initialRoute.page);
   const [activeProjectId, setActiveProjectId] = useState<string>(
@@ -48,9 +52,13 @@ export default function App() {
         const hash =
           nextPage === 'project' && projectId
             ? `#project/${projectId}`
-            : nextPage === 'home'
-              ? '#home'
-              : `#${nextPage}`;
+            : nextPage === 'work'
+              ? '#projects'
+              : nextPage === 'shelf'
+                ? '#interests'
+                : nextPage === 'home'
+                  ? '#home'
+                  : `#${nextPage}`;
         window.history.replaceState(null, '', hash);
         window.scrollTo({ top: 0, behavior: 'auto' });
       };
@@ -96,38 +104,40 @@ export default function App() {
       };
 
   return (
-    <ClickSpark sparkColor="#facc15" sparkSize={13} sparkRadius={26} sparkCount={9}>
-      <div className="flex min-h-[100dvh] flex-col bg-[#0b0e17] text-[#faf6ea]">
+    <ClickSpark
+      sparkColor={theme === 'light' ? '#ed3d43' : '#facc15'}
+      sparkSize={13}
+      sparkRadius={26}
+      sparkCount={9}
+    >
+      <div className="flex min-h-[100dvh] flex-col bg-[var(--comic-bg)] text-[var(--comic-text)]">
         <Navbar
           activePage={activePage === 'project' ? 'work' : activePage}
+          theme={theme}
+          onToggleTheme={toggleTheme}
           onNavigate={(page) => navigateTo(page, true)}
         />
 
         <AnimatePresence mode="wait">
           {activePage === 'home' && (
-            <motion.main
-              key="page-home"
-              {...pageMotion}
-              className="flex flex-1 flex-col"
-            >
+            <motion.main key="page-home" {...pageMotion} className="flex flex-1 flex-col">
               <HeroSection
+                theme={theme}
                 onExploreProjects={() => navigateTo('work', true)}
                 onOpenContact={() => navigateTo('contact', true)}
+                onOpenAbout={() => navigateTo('about', true)}
               />
-              <SignalStrip onContinue={() => navigateTo('work', true)} />
+              <SignalStrip theme={theme} onContinue={() => navigateTo('work', true)} />
             </motion.main>
           )}
 
           {activePage === 'work' && (
-            <motion.main
-              key="page-work"
-              {...pageMotion}
-              className="flex flex-1 flex-col"
-            >
-              <WorkSection onSelectProject={handleOpenProjectDetail} />
+            <motion.main key="page-work" {...pageMotion} className="flex flex-1 flex-col">
+              <WorkSection theme={theme} onSelectProject={handleOpenProjectDetail} />
               <PageFooterNav
-                prevPage={{ id: 'home', label: 'SMASH TO COVER' }}
-                nextPage={{ id: 'about', label: 'NEXT // ORIGIN STORY' }}
+                theme={theme}
+                prevPage={{ id: 'home', label: 'BACK TO HOME' }}
+                nextPage={{ id: 'about', label: 'NEXT // ABOUT ME' }}
                 onNavigate={(p) => navigateTo(p, true)}
               />
             </motion.main>
@@ -140,58 +150,51 @@ export default function App() {
               className="flex flex-1 flex-col"
             >
               <ProjectDetailSection
+                theme={theme}
                 project={activeProject}
                 onBackToWork={() => navigateTo('work', true)}
                 onSelectProject={handleOpenProjectDetail}
               />
               <PageFooterNav
-                prevPage={{ id: 'work', label: 'ALL WORK ARCHIVE' }}
-                nextPage={{ id: 'about', label: 'NEXT // ORIGIN STORY' }}
+                theme={theme}
+                prevPage={{ id: 'work', label: 'ALL PROJECTS' }}
+                nextPage={{ id: 'about', label: 'NEXT // ABOUT ME' }}
                 onNavigate={(p) => navigateTo(p, true)}
               />
             </motion.main>
           )}
 
           {activePage === 'about' && (
-            <motion.main
-              key="page-about"
-              {...pageMotion}
-              className="flex flex-1 flex-col"
-            >
-              <AboutSection />
+            <motion.main key="page-about" {...pageMotion} className="flex flex-1 flex-col">
+              <AboutSection theme={theme} />
               <PageFooterNav
-                prevPage={{ id: 'work', label: 'PREV // WORK ARCHIVE' }}
-                nextPage={{ id: 'shelf', label: 'NEXT // PROJECT SHELF' }}
+                theme={theme}
+                prevPage={{ id: 'work', label: 'PREV // PROJECTS' }}
+                nextPage={{ id: 'shelf', label: 'NEXT // INTERESTS' }}
                 onNavigate={(p) => navigateTo(p, true)}
               />
             </motion.main>
           )}
 
           {activePage === 'shelf' && (
-            <motion.main
-              key="page-shelf"
-              {...pageMotion}
-              className="flex flex-1 flex-col"
-            >
-              <ShelfSection />
+            <motion.main key="page-shelf" {...pageMotion} className="flex flex-1 flex-col">
+              <ShelfSection theme={theme} />
               <PageFooterNav
-                prevPage={{ id: 'about', label: 'PREV // ORIGIN STORY' }}
-                nextPage={{ id: 'contact', label: 'NEXT // OPEN TRANSMISSION' }}
+                theme={theme}
+                prevPage={{ id: 'about', label: 'PREV // ABOUT ME' }}
+                nextPage={{ id: 'contact', label: 'NEXT // CONTACT' }}
                 onNavigate={(p) => navigateTo(p, true)}
               />
             </motion.main>
           )}
 
           {activePage === 'contact' && (
-            <motion.main
-              key="page-contact"
-              {...pageMotion}
-              className="flex flex-1 flex-col"
-            >
-              <ContactSection />
+            <motion.main key="page-contact" {...pageMotion} className="flex flex-1 flex-col">
+              <ContactSection theme={theme} />
               <PageFooterNav
-                prevPage={{ id: 'shelf', label: 'PREV // PROJECT SHELF' }}
-                nextPage={{ id: 'home', label: 'RETURN TO ISSUE #01' }}
+                theme={theme}
+                prevPage={{ id: 'shelf', label: 'PREV // INTERESTS' }}
+                nextPage={{ id: 'home', label: 'BACK TO HOME' }}
                 onNavigate={(p) => navigateTo(p, true)}
               />
             </motion.main>

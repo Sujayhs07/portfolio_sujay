@@ -7,38 +7,38 @@ const SMASH_METADATA: Record<
   { issue: string; title: string; onomatopoeia: string; accent: string }
 > = {
   home: {
-    issue: 'COVER // ISSUE #01',
+    issue: 'HOME // ISSUE #01',
     title: 'SUJAY H S — HOME',
     onomatopoeia: 'BAM!',
     accent: '#facc15',
   },
   work: {
-    issue: 'ARCHIVE // 6 SYSTEMS',
-    title: 'SHIPPED PROJECTS',
+    issue: 'PROJECTS // 6 REPOS',
+    title: 'MY PROJECTS',
     onomatopoeia: 'SMASH!',
     accent: '#ed3d43',
   },
   project: {
-    issue: 'CASE FILE // DEEP DIVE',
-    title: 'PROJECT BREAKDOWN',
+    issue: 'PROJECT // CASE FILE',
+    title: 'PROJECT DETAILS',
     onomatopoeia: 'POW!',
     accent: '#38bdf8',
   },
   about: {
-    issue: 'ORIGIN STORY // DEV',
+    issue: 'ABOUT // ORIGIN STORY',
     title: 'ABOUT SUJAY H S',
     onomatopoeia: 'WHAM!',
     accent: '#facc15',
   },
   shelf: {
-    issue: 'OFF THE CLOCK // SPREAD',
-    title: 'MARVEL & PS5 SHELF',
+    issue: 'OFF THE CLOCK // INTERESTS',
+    title: 'INTEREST RECORD',
     onomatopoeia: 'ZAP!',
     accent: '#ed3d43',
   },
   contact: {
-    issue: 'NEXT ISSUE // SIGNAL',
-    title: 'OPEN TRANSMISSION',
+    issue: 'CONTACT // SIGNAL',
+    title: 'GET IN TOUCH',
     onomatopoeia: 'PING!',
     accent: '#2563eb',
   },
